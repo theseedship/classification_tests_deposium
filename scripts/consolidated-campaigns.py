@@ -48,7 +48,9 @@ GGUF_VARIANTS = (("D3miniQ4Metal", "D3 mini · Q4 Metal", EVIDENCE + "deployment
                  ("D3FlashQ4Metal", "D3 flash · Q4 direct Metal", EVIDENCE + "deployment-variants-20261101/d3-flash-q4.json", "profiles/d3-flash-q4-assets.json"))
 UZU = ("D3FlashMUzu", "D3 flash · 4-bit Uzu", EVIDENCE + "deployment-variants-20261101/uzu-d3-flash-m.json", "profiles/d3-flash-m-uzu-assets.json")
 UZU_PROTOCOL = "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md"
-UZU_REVISION = "d3d3a5b20a3de507522e1099457d1dae0243effb"
+# Reviewed Uzu release commit -> d3-flash-M pack revision (same pairs as deposium_bench/uzu_local.py).
+UZU_RELEASES = {"d3d3a5b20a3de507522e1099457d1dae0243effb": "86f617b67e3f0ce02fe678c38801e2296a303777",
+                "087e511bb7f2db6c992c421bdef5ded2a20d4d0d": "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339"}
 # Knowledgator GLiClass v4 2B and 9B on Apple MPS (BF16) through the shared engine, 11 November 2026.
 GLICLASS_REPORT = "GLICLASS_V4_2B_RESULTS_20261111.md"
 GLICLASS_PROTOCOL = "docs/GLICLASS_V4_2B_PROTOCOL_20261111.md"
@@ -274,7 +276,7 @@ class Campaigns:
                      and model["assets_sha256"] == hashlib.sha256(self.inputs.read(asset_path)).hexdigest()
                      and model["weights_sha256"] == asset["files"][0]["sha256"],
                      f"campaign: Uzu model/asset identity mismatch: {observation}")
-        self.require(runtime["uzu_revision"] == UZU_REVISION and runtime["backend"] == "uzu"
+        self.require(UZU_RELEASES.get(runtime["uzu_revision"]) == asset["revision"] and runtime["backend"] == "uzu"
                      and runtime["backend_requested"] == "metal" and runtime["backend_observed"] is None
                      and self.hash(runtime["binary_sha256"]), f"campaign: Uzu runtime identity mismatch: {observation}")
         return data, {"adapter": "uzu_local", "model_repo_id": asset["repo_id"], "model_revision": asset["revision"],

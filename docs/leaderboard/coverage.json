@@ -9493,7 +9493,7 @@
     "scripts/build-full-results.py": "ef68b0f8c2455db71b1c1a08efd0761580d86c8bd64e8e53636b5a0b1d6f82ae",
     "scripts/compose-d3-comparison.py": "e75413b62da0caaad74585b920fb79d2b9e74fc3cd60ba432394f67ad770d036",
     "scripts/compose-larger-cpu-comparison.py": "263f562372faf95835896d22dac8b7dcfa2eee5535ef17427d79db0b8f382fb7",
-    "scripts/consolidated-campaigns.py": "836a5c5de09cba555ee56672532f61901945c1ed2d0af3ffd9ddfef984f2e2fd"
+    "scripts/consolidated-campaigns.py": "ccedd1936f76bb8816792fa9f52f1f7e01ac817b0d267a01e6e505c3b4551a79"
   },
   "tasks": [
     {

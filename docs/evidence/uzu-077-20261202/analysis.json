@@ -1,0 +1,287 @@
+{
+  "schema_version": "deposium.uzu-release-comparison-public/v1",
+  "date": "2026-12-02",
+  "protocol": "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md",
+  "hardware": "Apple M5 Pro, 64 GiB",
+  "deployments": {
+    "uzu_0_6_15": {
+      "uzu_revision": "d3d3a5b20a3de507522e1099457d1dae0243effb",
+      "pack_revision": "86f617b67e3f0ce02fe678c38801e2296a303777",
+      "assets_manifest": "profiles/d3-flash-m-uzu-assets.json",
+      "archives": "1 November 2026 main passes"
+    },
+    "uzu_0_7_7": {
+      "uzu_revision": "087e511bb7f2db6c992c421bdef5ded2a20d4d0d",
+      "pack_revision": "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339",
+      "assets_manifest": "profiles/d3-flash-m-uzu-0bc9039-assets.json",
+      "binary_sha256": "67c7c7ddde78c200ea172ed80bdeb60c34617739d19b34eb4f7a24bb7a5a6c3e"
+    }
+  },
+  "backend_requested": "metal",
+  "backend_observed": null,
+  "egress_isolated": false,
+  "phases": [
+    {
+      "pack": "facade-routing-v1",
+      "dataset_sha256": "03f30a621298ecb45f78aefc50e048b6737024245a49a347dd982e28bca72c18",
+      "cases": 80,
+      "test_cases": 48,
+      "uzu_0_6_15": {
+        "correct": 78,
+        "test_correct": 46,
+        "median_call_ms": 109.2
+      },
+      "uzu_0_7_7": {
+        "correct": 79,
+        "test_correct": 47,
+        "median_call_ms": 156.4,
+        "statuses": {
+          "ok": 80
+        },
+        "rss_peak_mib": 4322,
+        "pilot_seal_sha256": "99effa662ec1de93f95f6dbf2b057d1987d96c7a1f7c17c2c965f1ff73cead1e",
+        "campaign_seal_sha256": "100265fdf0919fb58618bd96a715153b9cfd9821214e938e8723a389e35003fa"
+      },
+      "identical_answers": 79
+    },
+    {
+      "pack": "facade-routing-advanced-v1",
+      "dataset_sha256": "42364fed544e842a02f68314242b767a7c3fae0dde8505bd66499063930337f3",
+      "cases": 96,
+      "test_cases": 64,
+      "uzu_0_6_15": {
+        "correct": 92,
+        "test_correct": 61,
+        "median_call_ms": 109.9
+      },
+      "uzu_0_7_7": {
+        "correct": 92,
+        "test_correct": 61,
+        "median_call_ms": 155.8,
+        "statuses": {
+          "ok": 96
+        },
+        "rss_peak_mib": 4260,
+        "pilot_seal_sha256": "0d9525528db4f34f2b72cd2317ce238abaaf791c64ad97ffe3e23c6769a6f615",
+        "campaign_seal_sha256": "70e233845c64f4aa72cba671be7c3df889cb0b811ae3518d4b6ef5b9c45e858d"
+      },
+      "identical_answers": 96
+    },
+    {
+      "pack": "facade-routing-complex-v1",
+      "dataset_sha256": "389d362dafa7696b3cb4fb18f0d44a1ae98569a1ae661133f7ec9db44b6930d6",
+      "cases": 96,
+      "test_cases": 64,
+      "uzu_0_6_15": {
+        "correct": 88,
+        "test_correct": 56,
+        "median_call_ms": 111.2
+      },
+      "uzu_0_7_7": {
+        "correct": 88,
+        "test_correct": 56,
+        "median_call_ms": 159.6,
+        "statuses": {
+          "ok": 96
+        },
+        "rss_peak_mib": 4322,
+        "pilot_seal_sha256": "d4b4d18faea9f3fd3a0b28b6934efbe2509ee928a319c66ca86e2f6450e866c6",
+        "campaign_seal_sha256": "7af76c4a12f2c49c7f2a34865320a68a4b9279ac1899ff1eb8794ecfd3c71ffd"
+      },
+      "identical_answers": 96
+    },
+    {
+      "pack": "context-choice-v1",
+      "dataset_sha256": "767e239c4d40573e0ffa0744bce0f6c6dfc5570604c1f02a6fae6138ea7d5616",
+      "cases": 132,
+      "test_cases": 66,
+      "uzu_0_6_15": {
+        "correct": 118,
+        "test_correct": 61,
+        "median_call_ms": 73.1
+      },
+      "uzu_0_7_7": {
+        "correct": 118,
+        "test_correct": 61,
+        "median_call_ms": 122.2,
+        "statuses": {
+          "ok": 132
+        },
+        "rss_peak_mib": 4325,
+        "pilot_seal_sha256": "6c87566cd27413751d59395020e5f655151051582e9c116e278a54f22d85ac2f",
+        "campaign_seal_sha256": "feb6d68394813f6c3ef179f750b2389f7f6a7878451c0b8aff372429ae72645d"
+      },
+      "identical_answers": 132
+    },
+    {
+      "pack": "capability-choice-v1",
+      "dataset_sha256": "0b409a09bb5358b5c8d7574cbd330799511851a2acd90676e2f092f3d3c75eb0",
+      "cases": 192,
+      "test_cases": 96,
+      "uzu_0_6_15": {
+        "correct": 192,
+        "test_correct": 96,
+        "median_call_ms": 262.7
+      },
+      "uzu_0_7_7": {
+        "correct": 192,
+        "test_correct": 96,
+        "median_call_ms": 311.0,
+        "statuses": {
+          "ok": 192
+        },
+        "rss_peak_mib": 4323,
+        "pilot_seal_sha256": "702c18373dc3a9e40fc1d8b8277fcd41cd9fe07ffac38d8fd96ca13d0d698382",
+        "campaign_seal_sha256": "1b85ccf139b53153aab59321d53dbc650b089b6095cd3d67b65ce48a591e46f6"
+      },
+      "identical_answers": 192
+    },
+    {
+      "pack": "physics-choice-v1",
+      "dataset_sha256": "e21cd2e0f4e35465b56158ba1fa07c8d8203be81a969c6edf4b7630d2f0d7307",
+      "cases": 48,
+      "test_cases": 36,
+      "uzu_0_6_15": {
+        "correct": 40,
+        "test_correct": 32,
+        "median_call_ms": 72.4
+      },
+      "uzu_0_7_7": {
+        "correct": 40,
+        "test_correct": 32,
+        "median_call_ms": 120.6,
+        "statuses": {
+          "ok": 48
+        },
+        "rss_peak_mib": 4322,
+        "pilot_seal_sha256": "063b279bd35910bde352bd0c601a810f7c779845340403bcbb990b3372de84e5",
+        "campaign_seal_sha256": "622d6fbd7e37bd98fe5058b3decf8f286a0f23e1fdebf69bc2076cad67f7a47b"
+      },
+      "identical_answers": 48
+    },
+    {
+      "pack": "passage-relevance-v2",
+      "dataset_sha256": "f95b3a604af5c1762ac5a59e096f35de6c88ff7a601e67c5483cf87516f154a0",
+      "cases": 512,
+      "test_cases": 256,
+      "uzu_0_6_15": {
+        "correct": 386,
+        "test_correct": 189,
+        "median_call_ms": 84.5
+      },
+      "uzu_0_7_7": {
+        "correct": 387,
+        "test_correct": 189,
+        "median_call_ms": 135.5,
+        "statuses": {
+          "ok": 512
+        },
+        "rss_peak_mib": 4321,
+        "pilot_seal_sha256": "bea40581cf43553af87cfb18d5c104cbc6e8ab44b47ec945202f250321fc949a",
+        "campaign_seal_sha256": "a29fc8937650cc62f12a2e6cbbb6a5db81099a7610e75f865c7990998e8a6fde"
+      },
+      "identical_answers": 511
+    },
+    {
+      "pack": "facade-routing-hitl-v1",
+      "dataset_sha256": "0bd9506d617d5d1bd1df08212c8c453a48064e8d00d61b206d647d75c2c16382",
+      "cases": 90,
+      "test_cases": 62,
+      "uzu_0_6_15": {
+        "correct": 71,
+        "test_correct": 47,
+        "median_call_ms": 118.7
+      },
+      "uzu_0_7_7": {
+        "correct": 71,
+        "test_correct": 47,
+        "median_call_ms": 172.5,
+        "statuses": {
+          "ok": 90
+        },
+        "rss_peak_mib": 4322,
+        "pilot_seal_sha256": "c4133381f004f978e3d511b8210f6f02667c32efeaf7a5aadecbad9b6122b72f",
+        "campaign_seal_sha256": "34be30b8c544cabdfbd542b51bb51b35a74c1bd07e9cd1d1dac1bb226c56cfac"
+      },
+      "identical_answers": 90
+    },
+    {
+      "pack": "facade-routing-hitl-8opt-v1",
+      "dataset_sha256": "50bc08928060a61ce32fb10f829b8bfb7544a2db36d3343a327bd97344fd3cc6",
+      "cases": 90,
+      "test_cases": 62,
+      "uzu_0_6_15": {
+        "correct": 85,
+        "test_correct": 58,
+        "median_call_ms": 106.4
+      },
+      "uzu_0_7_7": {
+        "correct": 85,
+        "test_correct": 58,
+        "median_call_ms": 157.4,
+        "statuses": {
+          "ok": 90
+        },
+        "rss_peak_mib": 4322,
+        "pilot_seal_sha256": "c517c3ee9ad96c6187e3739c113feb00cd684b62fe85518e869331661bca9171",
+        "campaign_seal_sha256": "ac174249b69e43e4b5be7c8f090dc236f951030dbfd4c195e211c2ed2c756fec"
+      },
+      "identical_answers": 89
+    }
+  ],
+  "totals": {
+    "test_correct": {
+      "uzu_0_6_15": 646,
+      "uzu_0_7_7": 647
+    },
+    "test_cases": 754,
+    "identical_answers": 1333,
+    "cases": 1336
+  },
+  "timing_rounds": {
+    "context-choice-v1": {
+      "uzu_0_6_15": {
+        "round_medians_ms": [
+          73.6,
+          73.0,
+          72.8
+        ],
+        "median_of_round_medians_ms": 73.0,
+        "answers_identical_to_main_pass_all_rounds": true
+      },
+      "uzu_0_7_7": {
+        "round_medians_ms": [
+          120.6,
+          121.0,
+          122.4
+        ],
+        "median_of_round_medians_ms": 121.0,
+        "answers_identical_to_main_pass_all_rounds": true
+      }
+    },
+    "facade-routing-v1": {
+      "uzu_0_6_15": {
+        "round_medians_ms": [
+          108.6,
+          108.8,
+          108.8
+        ],
+        "median_of_round_medians_ms": 108.8,
+        "answers_identical_to_main_pass_all_rounds": true
+      },
+      "uzu_0_7_7": {
+        "round_medians_ms": [
+          156.4,
+          156.1,
+          156.1
+        ],
+        "median_of_round_medians_ms": 156.1,
+        "answers_identical_to_main_pass_all_rounds": true
+      }
+    }
+  },
+  "reading_rule": {
+    "all_ok": true,
+    "max_test_loss_per_pack": 0
+  }
+}

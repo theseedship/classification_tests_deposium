@@ -29,7 +29,7 @@ from deposium_bench.native_resources import memory_snapshot
 from deposium_bench.native_supervision import native_supervision, NativeSupervisionError
 from deposium_bench.systemone_local import digest, http_request, native_request
 from deposium_bench.worker_transport import decode
-from deposium_bench.uzu_local import (PACK_REPO, PACK_REVISION, REPOSITORY, UZU_REVISION,
+from deposium_bench.uzu_local import (PACK_REPO, RELEASES, REPOSITORY,
     MAX_METADATA, closed, preparation_map, read_metadata, require, sha, verify_pack)
 
 SPEC = importlib.util.spec_from_file_location("uzu_shared_supervision", ROOT / "scripts/run-native-pilot.py")
@@ -98,8 +98,9 @@ def pilot(args):
     assets = verify_pack(pack, assets_path, remember)
     runtime = read_metadata(args.runtime_manifest)
     closed(runtime, {"repository", "revision", "binary_sha256"}, "uzu_runtime_manifest_invalid")
-    require(runtime["repository"] == REPOSITORY and runtime["revision"] == UZU_REVISION
+    require(runtime["repository"] == REPOSITORY and RELEASES.get(runtime["revision"]) == assets["revision"]
             and sha(runtime["binary_sha256"]), "uzu_runtime_identity_invalid")
+    uzu_revision, pack_revision = runtime["revision"], assets["revision"]
     remember(binary, runtime["binary_sha256"])
     assets_sha = digest(assets_path)
     prep = read_metadata(prep_path)
@@ -107,7 +108,8 @@ def pilot(args):
                                assets_sha256=assets_sha, max_tokens=4096)
     expected = {hashlib.sha256(native_request(c["input"], args.model_id)[2]).hexdigest()
                 for c in cases}
-    require(set(prepared) == expected, "uzu_preparation_exact_dataset_required")
+    require(set(prepared) == expected and prep["uzu_revision"] == uzu_revision,
+            "uzu_preparation_exact_dataset_required")
     remember(prep_path, digest(prep_path))
     require(time.monotonic() < deadline and memory_snapshot()["MemAvailable_mib"] >= args.min_free_mb,
             "uzu_prelaunch_deadline_or_reserve")
@@ -171,9 +173,9 @@ def pilot(args):
                     pass
                 time.sleep(.1)
             session = {"schema_version": "deposium.uzu-model-session/v1",
-                "model": {"repo_id": PACK_REPO, "revision": PACK_REVISION, "alias": args.model_id,
+                "model": {"repo_id": PACK_REPO, "revision": pack_revision, "alias": args.model_id,
                     "path": str(pack), "assets_manifest": str(assets_path), "assets_sha256": assets_sha},
-                "runtime": {"repository": REPOSITORY, "revision": UZU_REVISION, "binary": str(binary),
+                "runtime": {"repository": REPOSITORY, "revision": uzu_revision, "binary": str(binary),
                     "sha256": runtime["binary_sha256"]},
                 "preparation": {"path": str(prep_path), "sha256": digest(prep_path)},
                 "endpoint": f"http://127.0.0.1:{args.port}/v1/systemone",
@@ -184,7 +186,7 @@ def pilot(args):
             shared.write_new(output / "session.json", session)
             profile = {"schema_version": "deposium.candidate/v1", "profile_id": "uzu-d3-flash-m",
                 "adapter": "uzu_systemone_local", "qualification": "model_isolated",
-                "capabilities": ["bench.context-choice"], "revision": PACK_REVISION, "recordings": None,
+                "capabilities": ["bench.context-choice"], "revision": pack_revision, "recordings": None,
                 "timeout_seconds": 30, "model": {"endpoint": session["endpoint"], "model_id": args.model_id,
                     "repo_id": PACK_REPO, "session_manifest": str(output / "session.json"),
                     "session_sha256": digest(output / "session.json"), "max_length": 4096,
