@@ -54,16 +54,17 @@ REVIEW_PACKS = {"passage-relevance-v2": "f95b3a604af5c1762ac5a59e096f35de6c88ff7
                 "facade-routing-hitl-v1": "0bd9506d617d5d1bd1df08212c8c453a48064e8d00d61b206d647d75c2c16382",
                 "facade-routing-hitl-8opt-v1": "50bc08928060a61ce32fb10f829b8bfb7544a2db36d3343a327bd97344fd3cc6"}
 # Deployment variants: D3 mini Q8/Q4 and D3 Flash Q4 GGUF on Metal, Mirai's 4-bit D3 Flash on Uzu.
-DEPLOYMENT = EVIDENCE + "deployment-variants-20261101/analysis.json"
+DEPLOYMENT = EVIDENCE + "deployment-variants-20261202/analysis.json"
 DEPLOYMENT_REPORT = "DEPLOYMENT_VARIANTS_RESULTS_20261101.md"
+UZU_REPORT = "UZU_077_D3_FLASH_M_RESULTS_20261202.md"  # Uzu row on 0.7.7 since 2 December 2026
 DEPLOYMENT_VARIANTS = {"D3miniQ8Metal": "D3 mini · Q8 Metal", "D3miniQ4Metal": "D3 mini · Q4 Metal",
                        "D3FlashQ4Metal": "D3 flash · Q4 direct Metal", "D3FlashMUzu": "D3 flash · 4-bit Uzu"}
 # The same variants on the routing tiers and review packs: complementary exports, merged by identity.
-FACADE_VARIANTS = {"easy": EVIDENCE + "deployment-variants-20261101/facade-easy.json",
-                   "advanced": EVIDENCE + "deployment-variants-20261101/facade-advanced.json",
-                   "complex": EVIDENCE + "deployment-variants-20261101/facade-complex.json"}
-REVIEW_VARIANTS = {"relevance": EVIDENCE + "deployment-variants-20261101/passage-relevance-v2.json",
-                   "hitl": EVIDENCE + "deployment-variants-20261101/facade-hitl.json"}
+FACADE_VARIANTS = {"easy": EVIDENCE + "deployment-variants-20261202/facade-easy.json",
+                   "advanced": EVIDENCE + "deployment-variants-20261202/facade-advanced.json",
+                   "complex": EVIDENCE + "deployment-variants-20261202/facade-complex.json"}
+REVIEW_VARIANTS = {"relevance": EVIDENCE + "deployment-variants-20261202/passage-relevance-v2.json",
+                   "hitl": EVIDENCE + "deployment-variants-20261202/facade-hitl.json"}
 # GLiClass v4 2B and 9B (MPS, BF16) on the same routing tiers and review packs, 11 November 2026.
 GLICLASS_REPORT = "GLICLASS_V4_2B_RESULTS_20261111.md"
 GLICLASS_IDS = {"GLiClass2BMps", "GLiClass9BMps"}
@@ -120,11 +121,14 @@ RECENT_INPUTS = (CAMPAIGN_MODULE, EVIDENCE + "clef-flash-20261029/analysis.json"
                  EVIDENCE + "facade-routing-tiers-20261101/complex.json", "docs/FACADE_ROUTING_TIERS_RESULTS_20261101.md",
                  EVIDENCE + "review-packs-20261101/passage-relevance-v2.json", EVIDENCE + "review-packs-20261101/facade-hitl.json",
                  "docs/PASSAGE_RELEVANCE_V2_RESULTS_20261101.md", "docs/FACADE_ROUTING_HITL_RESULTS_20261101.md",
-                 EVIDENCE + "deployment-variants-20261101/analysis.json", "docs/DEPLOYMENT_VARIANTS_RESULTS_20261101.md",
+                 EVIDENCE + "deployment-variants-20261202/analysis.json", "docs/DEPLOYMENT_VARIANTS_RESULTS_20261101.md",
                  "profiles/d3-mini-q4-assets.json", "profiles/d3-flash-m-uzu-assets.json",
                  "profiles/d3-flash-q4-assets.json", "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md",
-                 *(EVIDENCE + "deployment-variants-20261101/" + name for name in (
-                     "d3-mini-q4.json", "d3-flash-q4.json", "uzu-d3-flash-m.json", "facade-easy.json", "facade-advanced.json",
+                 "profiles/d3-flash-m-uzu-0bc9039-assets.json", "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md",
+                 "docs/UZU_077_D3_FLASH_M_RESULTS_20261202.md", EVIDENCE + "uzu-077-20261202/analysis.json",
+                 EVIDENCE + "deployment-variants-20261101/d3-mini-q4.json", EVIDENCE + "deployment-variants-20261101/d3-flash-q4.json",
+                 *(EVIDENCE + "deployment-variants-20261202/" + name for name in (
+                     "uzu-d3-flash-m.json", "facade-easy.json", "facade-advanced.json",
                      "facade-complex.json", "passage-relevance-v2.json", "facade-hitl.json")),
                  "docs/GLICLASS_V4_2B_PROTOCOL_20261111.md", "docs/GLICLASS_V4_2B_RESULTS_20261111.md",
                  "profiles/gliclass-v4-2b-assets.json", "profiles/gliclass-v4-2b-mps.json",
@@ -1243,7 +1247,9 @@ def render_deployment(data):
     names = DEPLOYMENT_VARIANTS
     lines = ["### Deployment variants: Q4 and Uzu", "",
              "Same packs, four ways to serve a D3 decision model on the Mac: D3 mini (4.5B) as Q8 and Q4_K_M GGUF and D3 Flash "
-             "(9B class) as Q4_K_M GGUF on the same llama.cpp Metal runtime, and Mirai's 4-bit D3 Flash pack on the Uzu engine. "
+             "(9B class) as Q4_K_M GGUF on the same llama.cpp Metal runtime, and Mirai's 4-bit D3 Flash pack on the Uzu 0.7.7 engine "
+             "(2 December 2026; on Uzu 0.6.15 and the previous pack format on 1 November it gave the same answers on 1,333/1,336 "
+             f"cases and was about 48 ms faster per call: [Uzu 0.7.7 report]({UZU_REPORT})). "
              "Cells: correct / all, median call time, sampled process RSS, one pass per case. Weights format, quantization and "
              f"engine change together. [Report]({DEPLOYMENT_REPORT}).", "",
              "| Pack | " + " | ".join(names.values()) + " |", "|---|" + "---:|" * len(names)]
@@ -1262,7 +1268,8 @@ def render_deployment(data):
               "quantizations differ, so part of the gap is the weights, not the engine.", "",
               "**Repeated timing.** After the main passes, three interleaved rounds on two packs: each round starts every variant "
               "once, in a rotated order, with a fresh server per pass. Median call time per round (min–max of the three round "
-              "medians); answers are compared with the main pass.", "",
+              "medians); answers are compared with the main pass. The Uzu 0.7.7 rounds ran on 2 December, interleaved with "
+              "Uzu 0.6.15 (73 ms context, 109 ms routing); the llama.cpp rounds on 1 November.", "",
               "| Pack | " + " | ".join(names.values()) + " |", "|---|" + "---:|" * len(names)]
     for pack, variants in deployment["timing"].items():
         cells = []
@@ -1611,7 +1618,7 @@ def render(data):
               "The historical 27B D3 is neither an Ultra nor a Turbo observation; neither variant was evaluated here.", "",
               "² CPU-H: historical Linux/WSL CPU runs (processor not identified here); API: remote service with unknown server hardware;",
               "Metal: native llama.cpp on Apple M5 Pro; MPS: official PyTorch pipeline on Apple M5 Pro;",
-              "CPU-N: newer macOS CPU run; Metal-U: direct upstream native listener, separate from gateway-backed historical runs; Uzu: Mirai Uzu 0.6.15 release CLI, Metal requested but not reported. Runtime, readout, serializer, precision, and input lengths differ.",
+              "CPU-N: newer macOS CPU run; Metal-U: direct upstream native listener, separate from gateway-backed historical runs; Uzu: Mirai Uzu 0.7.7 release CLI, Metal requested but not reported. Runtime, readout, serializer, precision, and input lengths differ.",
               "Not run in the tool column means no 24-case first-tool observation was published for that runtime; it is not zero accuracy. "
               "Later passage anchors reproduce the published D3 124/132 (test 61/66) and Clef 110/132 (test 59/66) totals; "
               "those repeated checks are not additional leaderboard models.", "",
@@ -1678,7 +1685,7 @@ RUNTIME_LABELS = {"historical_cpu": "Historical Linux/WSL CPU (processor not ide
                   "apple_metal_native": "Native llama.cpp Metal, Apple M5 Pro", "apple_mps": "PyTorch MPS, Apple M5 Pro",
                   "cpu_new": "macOS arm64 CPU, pinned runtime",
                   "private_replay": "Private local replay at a pinned revision; not externally reproducible", "apple_metal_upstream": "Direct upstream native Metal, Apple M5 Pro",
-                  "apple_uzu": "Uzu 0.6.15 release CLI (Metal requested, not reported), Apple M5 Pro"}
+                  "apple_uzu": "Uzu 0.7.7 release CLI (Metal requested, not reported), Apple M5 Pro"}
 PAGE_TASKS = (("context", "Context choices", "RAG decision", "RESULTS.md#model-quality"),
               ("tool_proposal", "First-tool proposals", "RAG decision", "RESULTS.md#model-quality"),
               ("capability", "Capability and workflow choices", "Tool workflow", "RESULTS.md#capability-choices"),

@@ -46,8 +46,12 @@ GGUF_PIN = "efe3626b119ff81033e309c3ba07a770bef2c546"
 DEPLOYMENT_REPORT = "DEPLOYMENT_VARIANTS_RESULTS_20261101.md"
 GGUF_VARIANTS = (("D3miniQ4Metal", "D3 mini · Q4 Metal", EVIDENCE + "deployment-variants-20261101/d3-mini-q4.json", "profiles/d3-mini-q4-assets.json"),
                  ("D3FlashQ4Metal", "D3 flash · Q4 direct Metal", EVIDENCE + "deployment-variants-20261101/d3-flash-q4.json", "profiles/d3-flash-q4-assets.json"))
-UZU = ("D3FlashMUzu", "D3 flash · 4-bit Uzu", EVIDENCE + "deployment-variants-20261101/uzu-d3-flash-m.json", "profiles/d3-flash-m-uzu-assets.json")
-UZU_PROTOCOL = "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md"
+# Since 2 December 2026 the Uzu row is Uzu 0.7.7 with the migrated pack (same answers as 0.6.15 on
+# 1,333/1,336 cases, ~48 ms slower per call); the llama.cpp variants keep their 1 November archives.
+UZU = ("D3FlashMUzu", "D3 flash · 4-bit Uzu", EVIDENCE + "deployment-variants-20261202/uzu-d3-flash-m.json",
+       "profiles/d3-flash-m-uzu-0bc9039-assets.json")
+UZU_PROTOCOL = "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md"
+UZU_REPORT = "UZU_077_D3_FLASH_M_RESULTS_20261202.md"
 # Reviewed Uzu release commit -> d3-flash-M pack revision (same pairs as deposium_bench/uzu_local.py).
 UZU_RELEASES = {"d3d3a5b20a3de507522e1099457d1dae0243effb": "86f617b67e3f0ce02fe678c38801e2296a303777",
                 "087e511bb7f2db6c992c421bdef5ded2a20d4d0d": "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339"}
@@ -389,10 +393,10 @@ class Campaigns:
         gguf_rows = []
         observation, model, source, asset_path = UZU
         data, identity = self.uzu(source, asset_path, observation)
-        self.inputs.read("docs/" + DEPLOYMENT_REPORT)
-        context = self.phase(data, "context", "context", observation, model, source, DEPLOYMENT_REPORT, 132, 66)
+        self.inputs.read("docs/" + UZU_REPORT)
+        context = self.phase(data, "context", "context", observation, model, source, UZU_REPORT, 132, 66)
         contexts.append(self.context_row(context, identity, metadata[observation]))
-        gguf_rows += [self.phase(data, pack, pack, observation, model, source, DEPLOYMENT_REPORT, total, families)
+        gguf_rows += [self.phase(data, pack, pack, observation, model, source, UZU_REPORT, total, families)
                       for pack, total, families in (("capability", 192, 48), ("physics", 48, 24))]
         for observation, model, source, asset_path, report in ([(*g, GGUF_METAL_REPORT) for g in GGUF_METAL]
                                                                + [(*g, DEPLOYMENT_REPORT) for g in GGUF_VARIANTS]):

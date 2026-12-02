@@ -54,7 +54,7 @@ One line per task, grouped by family: **RAG decision** (which source or first to
 | Tool workflow | Capability and workflow choices | 192 (96 test) | 14 | Clef Flash Q8 · direct Metal (192/192), D3 flash · 4-bit Uzu (192/192), D3 flash · Q4 direct Metal (192/192), D3 Flash Q8 · gateway Metal (192/192), D3 mini · macOS CPU (192/192), D3 mini · Q4 Metal (192/192), D3 mini · Q8 Metal (192/192), GLiClass v4 9B · BF16 MPS · all packs (192/192) (tie) | Clef Flash Q8 · direct Metal (96/96 test), D3 flash · 4-bit Uzu (96/96 test), D3 flash · Q4 direct Metal (96/96 test), D3 Flash Q8 · gateway Metal (96/96 test), D3 mini · macOS CPU (96/96 test), D3 mini · Q4 Metal (96/96 test), D3 mini · Q8 Metal (96/96 test), GLiClass v4 9B · BF16 MPS · all packs (96/96 test) (tie) | [Capability](#capability-choices) |
 | Reasoning with a supplied law | Physics choices | 48 (36 test) | 14 | Clef Flash Q8 · direct Metal (41/48) | D3 flash · 4-bit Uzu (32/36 test), D3 flash · Q4 direct Metal (32/36 test), D3 Flash Q8 · direct Metal (32/36 test), D3 mini · macOS CPU (32/36 test), D3 mini · Q8 Metal (32/36 test) (tie) | [Physics choices](#physics-choices) |
 | Tool workflow, executed | Executed tool episodes (closed choice) | 32 (12 test) | 4 | D3 mini · macOS CPU (28/32) | D3 mini · macOS CPU (10/12 test) | [Executed episodes](#executed-tool-episodes-closed-choice) |
-| Tool routing | Facade routing (model vs router) | 80 (48 test) | 13 | D3 flash · Q4 direct Metal (79/80), D3 mini · Q4 Metal (79/80), D3 mini · Q8 Metal (79/80), D3 mini · macOS CPU (79/80) (tie) | D3 flash · Q4 direct Metal (47/48 test), D3 mini · Q4 Metal (47/48 test), D3 mini · Q8 Metal (47/48 test), D3 mini · macOS CPU (47/48 test) (tie) | [Facade routing](#facade-routing-model-vs-router) |
+| Tool routing | Facade routing (model vs router) | 80 (48 test) | 13 | D3 flash · 4-bit Uzu (79/80), D3 flash · Q4 direct Metal (79/80), D3 mini · Q4 Metal (79/80), D3 mini · Q8 Metal (79/80), D3 mini · macOS CPU (79/80) (tie) | D3 flash · 4-bit Uzu (47/48 test), D3 flash · Q4 direct Metal (47/48 test), D3 mini · Q4 Metal (47/48 test), D3 mini · Q8 Metal (47/48 test), D3 mini · macOS CPU (47/48 test) (tie) | [Facade routing](#facade-routing-model-vs-router) |
 | Tool routing | Facade routing, advanced tier | 96 (64 test) | 10 | D3 mini · Q4 Metal (94/96), D3 mini · Q8 Metal (94/96), D3 flash · Q4 direct Metal (94/96) (tie) | D3 mini · Q4 Metal (62/64 test), D3 mini · Q8 Metal (62/64 test), D3 flash · Q4 direct Metal (62/64 test) (tie) | [Harder tiers](#facade-routing-harder-tiers) |
 | Tool routing | Facade routing, complex tier | 96 (64 test) | 10 | D3 mini · Q4 Metal (93/96) | D3 mini · Q4 Metal (61/64 test) | [Harder tiers](#facade-routing-harder-tiers) |
 | Retrieved evidence | Passage relevance v2 (three levels) | 512 (256 test) | 9 | D3 mini · Q8 Metal (406/512), D3 mini · Q4 Metal (406/512) (tie) | D3 mini · Q8 Metal (200/256 test), D3 mini · Q4 Metal (200/256 test) (tie) | [Relevance v2](#passage-relevance-v2-three-levels) |
@@ -182,7 +182,7 @@ These tables include every published campaign on these packs. Each task has its 
 | Rank all | Rank test | Model / execution path | Correct / all | Scored / all | Test correct / all | Source |
 |---:|---:|---|---:|---:|---:|---|
 | 1 | 1 | Clef Flash Q8 · direct Metal | 192/192 | 192/192 | 96/96 | [Report](CLEF_FLASH_RESULTS_20261029.md) |
-| 1 | 1 | D3 flash · 4-bit Uzu | 192/192 | 192/192 | 96/96 | [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md) |
+| 1 | 1 | D3 flash · 4-bit Uzu | 192/192 | 192/192 | 96/96 | [Report](UZU_077_D3_FLASH_M_RESULTS_20261202.md) |
 | 1 | 1 | D3 flash · Q4 direct Metal | 192/192 | 192/192 | 96/96 | [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md) |
 | 1 | 1 | D3 Flash Q8 · gateway Metal | 192/192 | 192/192 | 96/96 | [Report](CAPABILITY_FLASH_RESULTS_20261029.md) |
 | 1 | 1 | D3 mini · macOS CPU | 192/192 | 192/192 | 96/96 | [Report](D3_MINI_MACOS_RESULTS_20261031.md) |
@@ -254,7 +254,7 @@ Clef Flash Q8 · direct Metal, D3 flash · 4-bit Uzu, D3 flash · Q4 direct Meta
 | Rank all | Rank test | Model / execution path | Correct / all | Scored / all | Test correct / all | Source |
 |---:|---:|---|---:|---:|---:|---|
 | 1 | 6 | Clef Flash Q8 · direct Metal | 41/48 | 48/48 | 31/36 | [Report](CLEF_FLASH_RESULTS_20261029.md) |
-| 2 | 1 | D3 flash · 4-bit Uzu | 40/48 | 48/48 | 32/36 | [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md) |
+| 2 | 1 | D3 flash · 4-bit Uzu | 40/48 | 48/48 | 32/36 | [Report](UZU_077_D3_FLASH_M_RESULTS_20261202.md) |
 | 3 | 1 | D3 flash · Q4 direct Metal | 39/48 | 48/48 | 32/36 | [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md) |
 | 3 | 1 | D3 Flash Q8 · direct Metal | 39/48 | 48/48 | 32/36 | [Report](PHYSICS_FLASH_RESULTS_20261029.md) |
 | 3 | 1 | D3 mini · macOS CPU | 39/48 | 48/48 | 32/36 | [Report](D3_MINI_MACOS_RESULTS_20261031.md) |
@@ -364,15 +364,15 @@ Support insufficiency/refutation remains weak for both Flash candidates. Clef ac
 
 <sub>**Rank all**: competition rank by correct answers over every case of the pack (all splits); **Rank test**: the same rank over the held-out test cases only, the better signal against tuning; equal totals share a rank. **Correct / all** keeps failed, missing and unsupported cases in the denominator; **Scored / all** shows how many cases produced a valid answer.</sub>
 
-**Leading on held-out test**: D3 flash · Q4 direct Metal (47/48 test), D3 mini · Q4 Metal (47/48 test), D3 mini · Q8 Metal (47/48 test), D3 mini · macOS CPU (47/48 test) (tie); **leading over all cases**: D3 flash · Q4 direct Metal (79/80), D3 mini · Q4 Metal (79/80), D3 mini · Q8 Metal (79/80), D3 mini · macOS CPU (79/80) (tie).
+**Leading on held-out test**: D3 flash · 4-bit Uzu (47/48 test), D3 flash · Q4 direct Metal (47/48 test), D3 mini · Q4 Metal (47/48 test), D3 mini · Q8 Metal (47/48 test), D3 mini · macOS CPU (47/48 test) (tie); **leading over all cases**: D3 flash · 4-bit Uzu (79/80), D3 flash · Q4 direct Metal (79/80), D3 mini · Q4 Metal (79/80), D3 mini · Q8 Metal (79/80), D3 mini · macOS CPU (79/80) (tie).
 
 | Rank all | Rank test | Model / runtime | Correct / all | Test / 48 | Direct /28 | Paraphrase /28 | Refused alternative /10 | Two-step /4 | Out of scope or vague /10 | Right where router wrong / router right where model wrong | Median call ms |
 |---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | D3 flash · 4-bit Uzu | 79/80 | 47/48 | 28/28 | 28/28 | 9/10 | 4/4 | 10/10 | 51 / 0 | 157.0 |
 | 1 | 1 | D3 flash · Q4 direct Metal | 79/80 | 47/48 | 28/28 | 28/28 | 9/10 | 4/4 | 10/10 | 51 / 0 | 292.2 |
 | 1 | 1 | D3 mini · Q4 Metal | 79/80 | 47/48 | 28/28 | 28/28 | 9/10 | 4/4 | 10/10 | 51 / 0 | 167.1 |
 | 1 | 1 | D3 mini · Q8 Metal | 79/80 | 47/48 | 28/28 | 28/28 | 9/10 | 4/4 | 10/10 | 51 / 0 | 161.4 |
 | 1 | 1 | D3 mini · macOS CPU | 79/80 | 47/48 | 28/28 | 28/28 | 9/10 | 4/4 | 10/10 | 51 / 0 | 29,839.1 |
-| 5 | 5 | D3 flash · 4-bit Uzu | 78/80 | 46/48 | 28/28 | 27/28 | 9/10 | 4/4 | 10/10 | 50 / 0 | 110.0 |
 | 6 | 6 | GLiClass v4 9B · BF16 MPS · all packs | 77/80 | 45/48 | 28/28 | 26/28 | 9/10 | 4/4 | 10/10 | 49 / 0 | 506.6 |
 | 7 | 6 | D3 nano · macOS CPU | 76/80 | 45/48 | 27/28 | 26/28 | 9/10 | 4/4 | 10/10 | 48 / 0 | 11,608.7 |
 | 7 | 8 | GLiClass v4 2B · BF16 MPS | 76/80 | 44/48 | 28/28 | 25/28 | 9/10 | 4/4 | 10/10 | 48 / 0 | 195.0 |
@@ -396,7 +396,7 @@ Same eight categories on two frozen harder tiers of 96 cases (64 TEST). **Advanc
 | 2 | D3 mini · Q8 Metal | 79/80 (47/48) | 94/96 (62/64) | 92/96 (60/64) | 161.6 |
 | 3 | D3 flash · Q4 direct Metal | 79/80 (47/48) | 94/96 (62/64) | 91/96 (59/64) | 289.8 |
 | 3 | GLiClass v4 9B · BF16 MPS · all packs | 77/80 (45/48) | 93/96 (61/64) | 91/96 (59/64) | 505.3 |
-| 5 | D3 flash · 4-bit Uzu | 78/80 (46/48) | 92/96 (61/64) | 88/96 (56/64) | 110.6 |
+| 5 | D3 flash · 4-bit Uzu | 79/80 (47/48) | 92/96 (61/64) | 88/96 (56/64) | 156.4 |
 | 6 | GLiClass v4 2B · BF16 MPS | 76/80 (44/48) | 85/96 (55/64) | 86/96 (56/64) | 183.9 |
 | 7 | D3 nano · Q8 Metal | 75/80 (44/48) | 86/96 (59/64) | 79/96 (49/64) | 71.3 |
 | 8 | D3 lite · Q8 Metal | 71/80 (40/48) | 71/96 (51/64) | 70/96 (41/64) | 38.9 |
@@ -414,7 +414,7 @@ The v1 relevance grade 1 ("concerns the topic") was undecidable for decoy passag
 | D3 mini · Q4 Metal | 406/512 | 200/256 | 112/112 | 16/16 | 278/384 | 90.8% |
 | D3 mini · Q8 Metal | 406/512 | 200/256 | 112/112 | 16/16 | 278/384 | 90.8% |
 | GLiClass v4 9B · BF16 MPS · all packs | 388/512 | 191/256 | 101/112 | 12/16 | 275/384 | 78.9% |
-| D3 flash · 4-bit Uzu | 386/512 | 189/256 | 110/112 | 16/16 | 260/384 | 88.6% |
+| D3 flash · 4-bit Uzu | 387/512 | 189/256 | 110/112 | 16/16 | 261/384 | 88.7% |
 | D3 flash · Q4 direct Metal | 381/512 | 187/256 | 110/112 | 16/16 | 255/384 | 88.2% |
 | D3 nano · Q8 Metal | 371/512 | 181/256 | 97/112 | 16/16 | 258/384 | 84.6% |
 | GLiClass v4 2B · BF16 MPS | 359/512 | 181/256 | 95/112 | 0/16 | 264/384 | 51.2% |
@@ -442,28 +442,28 @@ The router has no confirmation path; it is shown for reference.
 
 ### Deployment variants: Q4 and Uzu
 
-Same packs, four ways to serve a D3 decision model on the Mac: D3 mini (4.5B) as Q8 and Q4_K_M GGUF and D3 Flash (9B class) as Q4_K_M GGUF on the same llama.cpp Metal runtime, and Mirai's 4-bit D3 Flash pack on the Uzu engine. Cells: correct / all, median call time, sampled process RSS, one pass per case. Weights format, quantization and engine change together. [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md).
+Same packs, four ways to serve a D3 decision model on the Mac: D3 mini (4.5B) as Q8 and Q4_K_M GGUF and D3 Flash (9B class) as Q4_K_M GGUF on the same llama.cpp Metal runtime, and Mirai's 4-bit D3 Flash pack on the Uzu 0.7.7 engine (2 December 2026; on Uzu 0.6.15 and the previous pack format on 1 November it gave the same answers on 1,333/1,336 cases and was about 48 ms faster per call: [Uzu 0.7.7 report](UZU_077_D3_FLASH_M_RESULTS_20261202.md)). Cells: correct / all, median call time, sampled process RSS, one pass per case. Weights format, quantization and engine change together. [Report](DEPLOYMENT_VARIANTS_RESULTS_20261101.md).
 
 | Pack | D3 mini · Q8 Metal | D3 mini · Q4 Metal | D3 flash · Q4 direct Metal | D3 flash · 4-bit Uzu |
 |---|---:|---:|---:|---:|
-| capability-choice-v1 | 192/192 · 325.2 ms · 5.4 GiB | 192/192 · 338.4 ms · 4.0 GiB | 192/192 · 584.4 ms · 6.7 GiB | 192/192 · 263.5 ms · 4.2 GiB |
-| context-choice-v1 | 119/132 · 104.2 ms · 5.3 GiB | 117/132 · 107.5 ms · 3.9 GiB | 122/132 · 198.3 ms · 6.6 GiB | 118/132 · 73.8 ms · 4.2 GiB |
-| facade-routing-advanced-v1 | 94/96 · 161.6 ms · 5.3 GiB | 94/96 · 170.4 ms · 3.9 GiB | 94/96 · 289.8 ms · 6.7 GiB | 92/96 · 110.6 ms · 4.2 GiB |
-| facade-routing-complex-v1 | 92/96 · 163.9 ms · 5.3 GiB | 93/96 · 168.7 ms · 3.9 GiB | 91/96 · 293.9 ms · 6.7 GiB | 88/96 · 111.8 ms · 4.2 GiB |
-| facade-routing-hitl-8opt-v1 | 83/90 · 161.6 ms · 5.3 GiB | 81/90 · 165.2 ms · 3.9 GiB | 86/90 · 290.5 ms · 6.7 GiB | 85/90 · 107.3 ms · 4.2 GiB |
-| facade-routing-hitl-v1 | 71/90 · 167.6 ms · 5.3 GiB | 69/90 · 172.6 ms · 3.9 GiB | 73/90 · 299.6 ms · 6.7 GiB | 71/90 · 119.5 ms · 4.2 GiB |
-| facade-routing-v1 | 79/80 · 161.4 ms · 5.3 GiB | 79/80 · 167.1 ms · 3.9 GiB | 79/80 · 292.2 ms · 6.7 GiB | 78/80 · 110.0 ms · 4.2 GiB |
-| passage-relevance-v2 | 406/512 · 110.1 ms · 5.3 GiB | 406/512 · 111.6 ms · 4.0 GiB | 381/512 · 204.7 ms · 6.6 GiB | 386/512 · 85.3 ms · 4.2 GiB |
-| physics-choice-v1 | 39/48 · 103.7 ms · 5.3 GiB | 36/48 · 111.1 ms · 3.9 GiB | 39/48 · 196.8 ms · 6.6 GiB | 40/48 · 72.9 ms · 4.2 GiB |
+| capability-choice-v1 | 192/192 · 325.2 ms · 5.4 GiB | 192/192 · 338.4 ms · 4.0 GiB | 192/192 · 584.4 ms · 6.7 GiB | 192/192 · 311.6 ms · 4.2 GiB |
+| context-choice-v1 | 119/132 · 104.2 ms · 5.3 GiB | 117/132 · 107.5 ms · 3.9 GiB | 122/132 · 198.3 ms · 6.6 GiB | 118/132 · 122.8 ms · 4.2 GiB |
+| facade-routing-advanced-v1 | 94/96 · 161.6 ms · 5.3 GiB | 94/96 · 170.4 ms · 3.9 GiB | 94/96 · 289.8 ms · 6.7 GiB | 92/96 · 156.4 ms · 4.2 GiB |
+| facade-routing-complex-v1 | 92/96 · 163.9 ms · 5.3 GiB | 93/96 · 168.7 ms · 3.9 GiB | 91/96 · 293.9 ms · 6.7 GiB | 88/96 · 160.4 ms · 4.2 GiB |
+| facade-routing-hitl-8opt-v1 | 83/90 · 161.6 ms · 5.3 GiB | 81/90 · 165.2 ms · 3.9 GiB | 86/90 · 290.5 ms · 6.7 GiB | 85/90 · 158.0 ms · 4.2 GiB |
+| facade-routing-hitl-v1 | 71/90 · 167.6 ms · 5.3 GiB | 69/90 · 172.6 ms · 3.9 GiB | 73/90 · 299.6 ms · 6.7 GiB | 71/90 · 173.2 ms · 4.2 GiB |
+| facade-routing-v1 | 79/80 · 161.4 ms · 5.3 GiB | 79/80 · 167.1 ms · 3.9 GiB | 79/80 · 292.2 ms · 6.7 GiB | 79/80 · 157.0 ms · 4.2 GiB |
+| passage-relevance-v2 | 406/512 · 110.1 ms · 5.3 GiB | 406/512 · 111.6 ms · 4.0 GiB | 381/512 · 204.7 ms · 6.6 GiB | 387/512 · 136.2 ms · 4.2 GiB |
+| physics-choice-v1 | 39/48 · 103.7 ms · 5.3 GiB | 36/48 · 111.1 ms · 3.9 GiB | 39/48 · 196.8 ms · 6.6 GiB | 40/48 · 121.3 ms · 4.2 GiB |
 
-**Same model, two engines.** D3 Flash on Uzu (Mirai INT4) and on llama.cpp Metal (Q4_K_M) give the same answer on 1297/1336 cases over the nine packs (97.1%); the two 4-bit quantizations differ, so part of the gap is the weights, not the engine.
+**Same model, two engines.** D3 Flash on Uzu (Mirai INT4) and on llama.cpp Metal (Q4_K_M) give the same answer on 1298/1336 cases over the nine packs (97.2%); the two 4-bit quantizations differ, so part of the gap is the weights, not the engine.
 
-**Repeated timing.** After the main passes, three interleaved rounds on two packs: each round starts every variant once, in a rotated order, with a fresh server per pass. Median call time per round (min–max of the three round medians); answers are compared with the main pass.
+**Repeated timing.** After the main passes, three interleaved rounds on two packs: each round starts every variant once, in a rotated order, with a fresh server per pass. Median call time per round (min–max of the three round medians); answers are compared with the main pass. The Uzu 0.7.7 rounds ran on 2 December, interleaved with Uzu 0.6.15 (73 ms context, 109 ms routing); the llama.cpp rounds on 1 November.
 
 | Pack | D3 mini · Q8 Metal | D3 mini · Q4 Metal | D3 flash · Q4 direct Metal | D3 flash · 4-bit Uzu |
 |---|---:|---:|---:|---:|
-| context-choice-v1 | 106.0 ms (105.9–106.3) · same answers every round | 108.5 ms (107.1–108.8) · same answers every round | 199.4 ms (197.4–199.9) · same answers every round | 75.0 ms (74.9–75.1) · same answers every round |
-| facade-routing-v1 | 163.4 ms (162.6–164.2) · same answers every round | 166.7 ms (166.2–167.6) · same answers every round | 290.7 ms (289.0–291.3) · same answers every round | 111.2 ms (110.8–111.6) · same answers every round |
+| context-choice-v1 | 106.0 ms (105.9–106.3) · same answers every round | 108.5 ms (107.1–108.8) · same answers every round | 199.4 ms (197.4–199.9) · same answers every round | 121.6 ms (121.2–123.0) · same answers every round |
+| facade-routing-v1 | 163.4 ms (162.6–164.2) · same answers every round | 166.7 ms (166.2–167.6) · same answers every round | 290.7 ms (289.0–291.3) · same answers every round | 156.7 ms (156.7–157.6) · same answers every round |
 
 Uzu does not report its compute backend; Metal is requested, not observed. Its stock CLI fetches an online catalogue at start (no offline claim). Timing covers the loopback HTTP call of each engine's server on one Mac; it is not a throughput benchmark.
 
@@ -474,7 +474,7 @@ Physical-call timings are kept separate from reused logical decisions; session R
 | Model / runtime | Task | Timed calls | Median ms | p95 ms | Session RSS GiB |
 |---|---|---:|---:|---:|---:|
 | Clef Flash Q8 · direct Metal | capability | 192 | 616.9 | 953.5 | 10.60 |
-| D3 flash · 4-bit Uzu | capability | 192 | 263.5 | 421.7 | 4.18 |
+| D3 flash · 4-bit Uzu | capability | 192 | 311.6 | 445.8 | 4.22 |
 | D3 flash · Q4 direct Metal | capability | 192 | 584.4 | 893.0 | 6.74 |
 | D3 Flash Q8 · gateway Metal | capability | 192 | 576.9 | 985.8 | 9.48 |
 | D3 mini · macOS CPU | capability | 192 | 78,891.6 | 126,723.2 | 7.82 |
@@ -494,7 +494,7 @@ Physical-call timings are kept separate from reused logical decisions; session R
 | D3 Flash Q8 · direct Metal | passage_support | 392 | 200.8 | 293.7 | 9.45 |
 | Clef Flash Q8 · direct Metal | passage_support | 392 | 201.2 | 374.1 | 10.40 |
 | Clef Flash Q8 · direct Metal | physics | 48 | 196.7 | 211.7 | 9.55 |
-| D3 flash · 4-bit Uzu | physics | 48 | 72.9 | 84.9 | 4.22 |
+| D3 flash · 4-bit Uzu | physics | 48 | 121.3 | 132.5 | 4.22 |
 | D3 flash · Q4 direct Metal | physics | 48 | 196.8 | 204.6 | 6.64 |
 | D3 Flash Q8 · direct Metal | physics | 48 | 193.7 | 202.1 | 9.36 |
 | D3 mini · macOS CPU | physics | 48 | 16,936.2 | 21,044.9 | 7.34 |
@@ -573,7 +573,7 @@ The historical 27B D3 is neither an Ultra nor a Turbo observation; neither varia
 
 ² CPU-H: historical Linux/WSL CPU runs (processor not identified here); API: remote service with unknown server hardware;
 Metal: native llama.cpp on Apple M5 Pro; MPS: official PyTorch pipeline on Apple M5 Pro;
-CPU-N: newer macOS CPU run; Metal-U: direct upstream native listener, separate from gateway-backed historical runs; Uzu: Mirai Uzu 0.6.15 release CLI, Metal requested but not reported. Runtime, readout, serializer, precision, and input lengths differ.
+CPU-N: newer macOS CPU run; Metal-U: direct upstream native listener, separate from gateway-backed historical runs; Uzu: Mirai Uzu 0.7.7 release CLI, Metal requested but not reported. Runtime, readout, serializer, precision, and input lengths differ.
 Not run in the tool column means no 24-case first-tool observation was published for that runtime; it is not zero accuracy. Later passage anchors reproduce the published D3 124/132 (test 61/66) and Clef 110/132 (test 59/66) totals; those repeated checks are not additional leaderboard models.
 
 ## Language and task complexity
@@ -650,7 +650,7 @@ Metal/MPS/Uzu observations used a 64 GiB Apple M5 Pro. CPU-H observations are no
 | D3 mini · CPU | CPU-H | 5,971.7 | 8,291.9 | 132 | 16,466.7 | 7.55 | NR |
 | D3 mini · macOS CPU | CPU-N | 17,251.7 | 20,198.2 | 132 | 12,279.6 | 7.35 | NR |
 | D3 mini · Q8 Metal | Metal-U | 104.2 | 108.6 | 132 | NR | 5.29 S | NR |
-| D3 flash · 4-bit Uzu | Uzu | 73.8 | 86.5 | 132 | NR | 4.22 S | NR |
+| D3 flash · 4-bit Uzu | Uzu | 122.8 | 131.9 | 132 | NR | 4.22 S | NR |
 | D3 mini · Q4 Metal | Metal-U | 107.5 | 111.9 | 132 | NR | 3.94 S | NR |
 | D3 nano · CPU | CPU-H | 2,083.7 | 2,453.4 | 132 | 12,354.2 | 3.39 | NR |
 | D3 nano · macOS CPU | CPU-N | 7,272.1 | 8,813.9 | 132 | 9,250.4 | 3.20 | NR |
