@@ -15,8 +15,14 @@ from . import systemone_local as local
 from .native_supervision import require_native_supervision
 from .worker_transport import decode
 
-UZU_REVISION = "d3d3a5b20a3de507522e1099457d1dae0243effb"  # release 0.6.15 (official CLI binary)
-PACK_REVISION = "86f617b67e3f0ce02fe678c38801e2296a303777"
+# Reviewed (official CLI release commit -> d3-flash-M pack revision) pairs. Each
+# release only loads its own pack format: Mirai migrated the pack on 13 Nov 2026.
+RELEASES = {
+    "d3d3a5b20a3de507522e1099457d1dae0243effb": "86f617b67e3f0ce02fe678c38801e2296a303777",  # 0.6.15
+    "087e511bb7f2db6c992c421bdef5ded2a20d4d0d": "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339",  # 0.7.7
+}
+UZU_REVISION = "087e511bb7f2db6c992c421bdef5ded2a20d4d0d"  # newest reviewed release (0.7.7)
+PACK_REVISION = RELEASES[UZU_REVISION]
 PACK_REPO = "trymirai/d3-flash-M"
 REPOSITORY = "https://github.com/trymirai/uzu.git"
 REQUIRED_FILES = {"model.safetensors", "config.json", "chat_template.jinja",
@@ -57,7 +63,7 @@ def validate_model_profile(profile):
     proxy = {**profile, "adapter": "systemone_local",
              "model": {**model, "credential_env": local.AUTH_ENV}}
     local.validate_model_profile(proxy)
-    require(model["repo_id"] == PACK_REPO and profile["revision"] == PACK_REVISION,
+    require(model["repo_id"] == PACK_REPO and profile["revision"] in RELEASES.values(),
             "uzu_unreviewed_pack")
 
 
@@ -72,7 +78,7 @@ def verify_pack(root, manifest_path, remember):
     manifest = read_metadata(manifest_path)
     closed(manifest, {"schema_version", "repo_id", "revision", "files"}, "uzu_assets_invalid")
     require(manifest["schema_version"] == "deposium.model-assets/v1"
-            and manifest["repo_id"] == PACK_REPO and manifest["revision"] == PACK_REVISION
+            and manifest["repo_id"] == PACK_REPO and manifest["revision"] in RELEASES.values()
             and isinstance(manifest["files"], list), "uzu_assets_invalid")
     names = set()
     for entry in manifest["files"]:
@@ -121,7 +127,7 @@ def preparation_map(value, *, model_id, assets_sha256, max_tokens):
                    "renderer", "weights_loaded", "forward_executed", "request_tokens", "overflow_control"},
            "uzu_preparation_invalid")
     require(value["schema_version"] == "deposium.uzu-input-preparation/v1"
-            and value["uzu_revision"] == UZU_REVISION and value["model_id"] == model_id
+            and value["uzu_revision"] in RELEASES and value["model_id"] == model_id
             and value["assets_sha256"] == assets_sha256 and value["max_tokens"] == max_tokens
             and type(value["max_tokens"]) is int
             and value["renderer"] == "hanashi::decision::DecisionEncoding"
@@ -177,7 +183,7 @@ class UzuSystemOneAdapter(local.LocalSystemOneAdapter):
                 and session["max_rss_mb"] == self._model["max_rss_mb"]
                 and session["settings"] == {"client_max_tokens": self._model["max_length"],
                     "concurrency": 1, "questions_per_call": 1, "implicit_acquisition": False}
-                and runtime["repository"] == REPOSITORY and runtime["revision"] == UZU_REVISION
+                and runtime["repository"] == REPOSITORY and RELEASES.get(runtime["revision"]) == model["revision"]
                 and sha(runtime["sha256"]) and sha(model["assets_sha256"]), "uzu_session_identity_mismatch")
         manifest = Path(model["assets_manifest"])
         require(all(isinstance(value, str) and Path(value).is_absolute() for value in
@@ -191,8 +197,10 @@ class UzuSystemOneAdapter(local.LocalSystemOneAdapter):
         require(sha(binding["sha256"]) and isinstance(binding["path"], str)
                 and Path(binding["path"]).is_absolute(), "uzu_preparation_binding_invalid")
         self._remember(Path(binding["path"]), binding["sha256"])
-        self._prepared_tokens = preparation_map(read_metadata(binding["path"]),
+        receipt = read_metadata(binding["path"])
+        self._prepared_tokens = preparation_map(receipt,
             model_id=model["alias"], assets_sha256=model["assets_sha256"], max_tokens=self._model["max_length"])
+        require(receipt["uzu_revision"] == runtime["revision"], "uzu_preparation_release_mismatch")
         supervisor = session["supervisor"]
         closed(supervisor, {"pid", "path", "sha256"}, "uzu_supervisor_identity_invalid")
         require(type(supervisor["pid"]) is int and isinstance(supervisor["path"], str)

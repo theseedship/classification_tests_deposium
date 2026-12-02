@@ -40,14 +40,18 @@ enum Question {
 #[derive(Deserialize)]
 struct ChatCodec {
     prompt_template: String,
-    output_parser_regex: Option<String>,
+    response_format: Option<ResponseFormat>,
     system_role_name: String,
     user_role_name: String,
     assistant_role_name: String,
     eos_token: Option<String>,
     bos_token: Option<String>,
-    end_of_thinking_tag: Option<String>,
     default_system_prompt: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ResponseFormat {
+    reasoning_pattern: Option<String>,
 }
 
 fn encoding(pack: &str) -> Result<DecisionEncoding, String> {
@@ -60,16 +64,16 @@ fn encoding(pack: &str) -> Result<DecisionEncoding, String> {
         return Err("unsupported token codec".into());
     }
     let chat: ChatCodec = serde_json::from_value(codec.clone()).map_err(|e| e.to_string())?;
-    // Same field mapping as uzu-engine's From<&AnyTokenCodecConfig> for the shoji type.
+    // Same field mapping as uzu-engine's From<&AnyTokenCodecConfig> for the shoji type
+    // (0.7.x: the parser regex comes from response_format.reasoning_pattern).
     let shoji = TokenCodecConfig::Chat(ChatTokenCodecConfig {
         prompt_template: chat.prompt_template,
-        output_parser_regex: chat.output_parser_regex,
+        output_parser_regex: chat.response_format.and_then(|format| format.reasoning_pattern),
         system_role_name: chat.system_role_name,
         user_role_name: chat.user_role_name,
         assistant_role_name: chat.assistant_role_name,
         eos_token: chat.eos_token,
         bos_token: chat.bos_token,
-        end_of_thinking_tag: chat.end_of_thinking_tag,
         default_system_prompt: chat.default_system_prompt,
     });
     let tokenizer = Tokenizer::from_bytes(std::fs::read(format!("{pack}/tokenizer.json")).map_err(|e| e.to_string())?)

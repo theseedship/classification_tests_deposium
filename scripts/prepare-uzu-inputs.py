@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from deposium_bench.cases import parse_cases  # noqa: E402
 from deposium_bench.systemone_local import native_request  # noqa: E402
-from deposium_bench.uzu_local import UZU_REVISION, preparation_map, verify_pack  # noqa: E402
+from deposium_bench.uzu_local import RELEASES, preparation_map, verify_pack  # noqa: E402
 
 RENDERER = "hanashi::decision::DecisionEncoding"
 
@@ -49,7 +49,9 @@ def prepare(args):
     def remember(path, expected):
         require(sha(Path(path).read_bytes()) == expected, f"pack file changed: {Path(path).name}")
 
-    verify_pack(pack, assets_path, remember)
+    manifest = verify_pack(pack, assets_path, remember)
+    # Each reviewed pack revision belongs to exactly one Uzu release.
+    uzu_revision = {pack_rev: rev for rev, pack_rev in RELEASES.items()}[manifest["revision"]]
     cases, dataset_sha = parse_cases(args.dataset.read_bytes())
     require(cases and all(c["contract_id"] == "bench.context-choice" for c in cases), "choice dataset required")
     bodies = {}
@@ -75,7 +77,7 @@ def prepare(args):
         else:
             require(0 < entry["input_tokens"] <= args.max_tokens, "prepared request exceeds the client limit")
             request_tokens[sha(body)] = entry
-    receipt = {"schema_version": "deposium.uzu-input-preparation/v1", "uzu_revision": UZU_REVISION,
+    receipt = {"schema_version": "deposium.uzu-input-preparation/v1", "uzu_revision": uzu_revision,
                "model_id": args.model_id, "assets_sha256": sha(assets_path.read_bytes()), "max_tokens": args.max_tokens,
                "renderer": RENDERER, "weights_loaded": False, "forward_executed": False,
                "request_tokens": request_tokens, "overflow_control": overflow}

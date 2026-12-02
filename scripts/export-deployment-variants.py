@@ -24,7 +24,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from deposium_bench.uzu_local import UZU_REVISION  # noqa: E402
+from deposium_bench.uzu_local import RELEASES  # noqa: E402
 
 SCHEMA = "deposium.deployment-variants-public/v1"
 PACKS = ("facade-routing-v1", "facade-routing-advanced-v1", "facade-routing-complex-v1", "context-choice-v1",
@@ -65,12 +65,13 @@ def verify_uzu(pilot: Path, assets_path: Path):
     gguf.verify_seal(pilot / "campaign")
     result, session = load(pilot / "pilot.json"), load(pilot / "session.json")
     runtime = load(pilot / "runtime-manifest.json")
-    require(result["completed"] is True and session["runtime"]["revision"] == UZU_REVISION == runtime["revision"]
+    require(result["completed"] is True and session["runtime"]["revision"] == runtime["revision"]
+            and RELEASES.get(runtime["revision"]) == session["model"]["revision"]
             and session["runtime"]["sha256"] == runtime["binary_sha256"], "incomplete Uzu pilot or other runtime")
     require(session["model"]["assets_sha256"] == sha(assets_path.read_bytes()), "Uzu pack differs from the tracked manifest")
     return {"rss_peak_mib": result["resources"]["rss_peak_mib"], "backend_requested": result["backend_requested"],
             "backend_observed": result["backend_observed"], "egress_isolated": result["egress_isolated"],
-            "runtime": {"uzu_revision": UZU_REVISION, "binary_sha256": runtime["binary_sha256"]},
+            "runtime": {"uzu_revision": runtime["revision"], "binary_sha256": runtime["binary_sha256"]},
             "dataset_sha256": result["dataset_sha256"]}
 
 

@@ -1533,7 +1533,10 @@
             "const": "model_isolated"
           },
           "revision": {
-            "const": "86f617b67e3f0ce02fe678c38801e2296a303777"
+            "enum": [
+              "86f617b67e3f0ce02fe678c38801e2296a303777",
+              "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339"
+            ]
           },
           "recordings": {
             "type": "null"
