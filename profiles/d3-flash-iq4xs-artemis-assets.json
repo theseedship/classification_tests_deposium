@@ -1,0 +1,6 @@
+{
+  "schema_version": "deposium.model-assets/v1",
+  "repo_id": "turintech/d3-flash-Artemis-GGUF",
+  "revision": "a6787028c49eb4008c2a0643478b298f7aeab653",
+  "files": [{"path": "d3-flash-Artemis-IQ4_XS.gguf", "size": 4873185728, "sha256": "acfe5d1b0b3d37ca4fe1a6855418908fc55f8c4ab192fcea702799a5493d44a6"}]
+}
