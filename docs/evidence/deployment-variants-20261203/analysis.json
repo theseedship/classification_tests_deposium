@@ -1,0 +1,1426 @@
+{
+  "packs": {
+    "capability-choice-v1": {
+      "cases": 192,
+      "dataset_sha256": "0b409a09bb5358b5c8d7574cbd330799511851a2acd90676e2f092f3d3c75eb0",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 192,
+          "median_call_ms": 573.7456039996687,
+          "paired_with_d3_mini_q8": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "paired_with_same_model": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5251.203125,
+          "seal_sha256": "5d61f31ef30f802523fe9a8efe02d813939c9030112c14ffa2c23ca8e7ba4ec9",
+          "statuses": {
+            "ok": 192
+          },
+          "test_correct": 96,
+          "test_total": 96,
+          "total": 192
+        },
+        "D3FlashMUzu": {
+          "correct": 192,
+          "median_call_ms": 311.6175210000165,
+          "paired_with_d3_mini_q8": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "paired_with_same_model": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4322.625,
+          "seal_sha256": "702c18373dc3a9e40fc1d8b8277fcd41cd9fe07ffac38d8fd96ca13d0d698382",
+          "statuses": {
+            "ok": 192
+          },
+          "test_correct": 96,
+          "test_total": 96,
+          "total": 192
+        },
+        "D3FlashQ4Metal": {
+          "correct": 192,
+          "median_call_ms": 584.4420205030474,
+          "paired_with_d3_mini_q8": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 6904.375,
+          "seal_sha256": "4985e95194680b4b5c4289377e14e7bff33c1424a34a74f30f9a6dab7544fe8c",
+          "statuses": {
+            "ok": 192
+          },
+          "test_correct": 96,
+          "test_total": 96,
+          "total": 192
+        },
+        "D3miniQ4Metal": {
+          "correct": 192,
+          "median_call_ms": 338.420916996256,
+          "paired_with_d3_mini_q8": {
+            "both": 192,
+            "identical_answers": 192,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4101.65625,
+          "seal_sha256": "7b5c4a3cb664c34d3c2dc38e05c92a5a6fdbea34cc8352e7ca7118ee50b811b2",
+          "statuses": {
+            "ok": 192
+          },
+          "test_correct": 96,
+          "test_total": 96,
+          "total": 192
+        },
+        "D3miniQ8Metal": {
+          "correct": 192,
+          "median_call_ms": 325.18935399275506,
+          "rss_peak_mib": 5482.140625,
+          "seal_sha256": "44d4d69d669fc04d315dd9522d4ab792ddf49535e850565855eac635177c6de1",
+          "statuses": {
+            "ok": 192
+          },
+          "test_correct": 96,
+          "test_total": 96,
+          "total": 192
+        }
+      }
+    },
+    "context-choice-v1": {
+      "cases": 132,
+      "dataset_sha256": "767e239c4d40573e0ffa0744bce0f6c6dfc5570604c1f02a6fae6138ea7d5616",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 121,
+          "median_call_ms": 195.3856039999664,
+          "paired_with_d3_mini_q8": {
+            "both": 114,
+            "identical_answers": 118,
+            "other_only": 5,
+            "variant_only": 7
+          },
+          "paired_with_same_model": {
+            "both": 120,
+            "identical_answers": 129,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 1
+          },
+          "rss_peak_mib": 5151.609375,
+          "seal_sha256": "42c1a099d4540908494875ba729ab73123c5db43e65701306cc03e2cee96e3de",
+          "statuses": {
+            "ok": 132
+          },
+          "test_correct": 60,
+          "test_total": 66,
+          "total": 132
+        },
+        "D3FlashMUzu": {
+          "correct": 118,
+          "median_call_ms": 122.7762084998858,
+          "paired_with_d3_mini_q8": {
+            "both": 112,
+            "identical_answers": 118,
+            "other_only": 7,
+            "variant_only": 6
+          },
+          "paired_with_same_model": {
+            "both": 114,
+            "identical_answers": 120,
+            "other_only": 8,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 4
+          },
+          "rss_peak_mib": 4324.6875,
+          "seal_sha256": "6c87566cd27413751d59395020e5f655151051582e9c116e278a54f22d85ac2f",
+          "statuses": {
+            "ok": 132
+          },
+          "test_correct": 61,
+          "test_total": 66,
+          "total": 132
+        },
+        "D3FlashQ4Metal": {
+          "correct": 122,
+          "median_call_ms": 198.33520850079367,
+          "paired_with_d3_mini_q8": {
+            "both": 115,
+            "identical_answers": 118,
+            "other_only": 4,
+            "variant_only": 7
+          },
+          "rss_peak_mib": 6803.671875,
+          "seal_sha256": "3dc0ef135ec288b308abcdd7593ade9e7bd5f24532c73289d47775e6fcb77967",
+          "statuses": {
+            "ok": 132
+          },
+          "test_correct": 59,
+          "test_total": 66,
+          "total": 132
+        },
+        "D3miniQ4Metal": {
+          "correct": 117,
+          "median_call_ms": 107.49214600218693,
+          "paired_with_d3_mini_q8": {
+            "both": 117,
+            "identical_answers": 130,
+            "other_only": 2,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4033.15625,
+          "seal_sha256": "e43dd7d36ac28fe16c850f46d68012ace155f352b2533fa377a21bb32fa1d921",
+          "statuses": {
+            "ok": 132
+          },
+          "test_correct": 59,
+          "test_total": 66,
+          "total": 132
+        },
+        "D3miniQ8Metal": {
+          "correct": 119,
+          "median_call_ms": 104.16539599827956,
+          "rss_peak_mib": 5416.078125,
+          "seal_sha256": "9879da73c18a8188217f6ae9bcbf33cf0fa5337276ffc396bd3ba7e93eaa0ab5",
+          "statuses": {
+            "ok": 132
+          },
+          "test_correct": 60,
+          "test_total": 66,
+          "total": 132
+        }
+      }
+    },
+    "facade-routing-advanced-v1": {
+      "cases": 96,
+      "dataset_sha256": "42364fed544e842a02f68314242b767a7c3fae0dde8505bd66499063930337f3",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 94,
+          "median_call_ms": 284.3790624997382,
+          "paired_with_d3_mini_q8": {
+            "both": 93,
+            "identical_answers": 94,
+            "other_only": 1,
+            "variant_only": 1
+          },
+          "paired_with_same_model": {
+            "both": 94,
+            "identical_answers": 96,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5160.28125,
+          "seal_sha256": "dd787e9bc2e82a2ed148b3796a7f2e484ecb1f177136066e4c256a98f9dfdd91",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 62,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3FlashMUzu": {
+          "correct": 92,
+          "median_call_ms": 156.41102150004826,
+          "paired_with_d3_mini_q8": {
+            "both": 91,
+            "identical_answers": 92,
+            "other_only": 3,
+            "variant_only": 1
+          },
+          "paired_with_same_model": {
+            "both": 92,
+            "identical_answers": 94,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4259.734375,
+          "seal_sha256": "0d9525528db4f34f2b72cd2317ce238abaaf791c64ad97ffe3e23c6769a6f615",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 61,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3FlashQ4Metal": {
+          "correct": 94,
+          "median_call_ms": 289.827853506722,
+          "paired_with_d3_mini_q8": {
+            "both": 93,
+            "identical_answers": 94,
+            "other_only": 1,
+            "variant_only": 1
+          },
+          "rss_peak_mib": 6812.296875,
+          "seal_sha256": "cf5516b13b9f92fa157928ed76aa329bc97272cb24bcf9cf3b8bb918212b759e",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 62,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3miniQ4Metal": {
+          "correct": 94,
+          "median_call_ms": 170.38793799292762,
+          "paired_with_d3_mini_q8": {
+            "both": 94,
+            "identical_answers": 96,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4038.96875,
+          "seal_sha256": "d482a15ea83fa3013744723cf51a78cfd4a3c49180522c9e9ad16e973bc7e039",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 62,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3miniQ8Metal": {
+          "correct": 94,
+          "median_call_ms": 161.58322900446365,
+          "rss_peak_mib": 5423.8125,
+          "seal_sha256": "838ee70e8634a8b25f18094fe4c0f1273bcf995bcd613ac75ad4c037e0798d5c",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 62,
+          "test_total": 64,
+          "total": 96
+        }
+      }
+    },
+    "facade-routing-complex-v1": {
+      "cases": 96,
+      "dataset_sha256": "389d362dafa7696b3cb4fb18f0d44a1ae98569a1ae661133f7ec9db44b6930d6",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 91,
+          "median_call_ms": 287.7560000001722,
+          "paired_with_d3_mini_q8": {
+            "both": 90,
+            "identical_answers": 93,
+            "other_only": 2,
+            "variant_only": 1
+          },
+          "paired_with_same_model": {
+            "both": 91,
+            "identical_answers": 96,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5164.484375,
+          "seal_sha256": "b7cb006b61da5fd9f1ff992af298df4e81edad8d11731af3c1ad802aa10ceaa8",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 59,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3FlashMUzu": {
+          "correct": 88,
+          "median_call_ms": 160.3531869999415,
+          "paired_with_d3_mini_q8": {
+            "both": 87,
+            "identical_answers": 90,
+            "other_only": 5,
+            "variant_only": 1
+          },
+          "paired_with_same_model": {
+            "both": 88,
+            "identical_answers": 93,
+            "other_only": 3,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4321.859375,
+          "seal_sha256": "d4b4d18faea9f3fd3a0b28b6934efbe2509ee928a319c66ca86e2f6450e866c6",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 56,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3FlashQ4Metal": {
+          "correct": 91,
+          "median_call_ms": 293.8619794949773,
+          "paired_with_d3_mini_q8": {
+            "both": 90,
+            "identical_answers": 93,
+            "other_only": 2,
+            "variant_only": 1
+          },
+          "rss_peak_mib": 6818.625,
+          "seal_sha256": "6b3c28b44fa71262199d7c0d4366fbb84f352a35669e2ac70cecb21f4cc6006b",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 59,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3miniQ4Metal": {
+          "correct": 93,
+          "median_call_ms": 168.7390209917794,
+          "paired_with_d3_mini_q8": {
+            "both": 92,
+            "identical_answers": 95,
+            "other_only": 0,
+            "variant_only": 1
+          },
+          "rss_peak_mib": 4042.3125,
+          "seal_sha256": "0efb6155f7f2e9d6af880c400667bc5b4fe33eff9c146d524595711106d1d159",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 61,
+          "test_total": 64,
+          "total": 96
+        },
+        "D3miniQ8Metal": {
+          "correct": 92,
+          "median_call_ms": 163.85729150351835,
+          "rss_peak_mib": 5426.09375,
+          "seal_sha256": "c39e1c032c64b361d4092381df7dbb1f5cfac24fbb50ce30c9dbcb6da0230511",
+          "statuses": {
+            "ok": 96
+          },
+          "test_correct": 60,
+          "test_total": 64,
+          "total": 96
+        }
+      }
+    },
+    "facade-routing-hitl-8opt-v1": {
+      "cases": 90,
+      "dataset_sha256": "50bc08928060a61ce32fb10f829b8bfb7544a2db36d3343a327bd97344fd3cc6",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 84,
+          "median_call_ms": 285.95602099949247,
+          "paired_with_d3_mini_q8": {
+            "both": 81,
+            "identical_answers": 84,
+            "other_only": 2,
+            "variant_only": 3
+          },
+          "paired_with_same_model": {
+            "both": 84,
+            "identical_answers": 87,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5163.171875,
+          "seal_sha256": "c60a45e80fdd0a269887de68fd98c34c4a675ae6f5015e60eba21218c6bcab62",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 56,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3FlashMUzu": {
+          "correct": 85,
+          "median_call_ms": 158.01937499998076,
+          "paired_with_d3_mini_q8": {
+            "both": 81,
+            "identical_answers": 84,
+            "other_only": 2,
+            "variant_only": 4
+          },
+          "paired_with_same_model": {
+            "both": 85,
+            "identical_answers": 89,
+            "other_only": 1,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4321.609375,
+          "seal_sha256": "c517c3ee9ad96c6187e3739c113feb00cd684b62fe85518e869331661bca9171",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 58,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3FlashQ4Metal": {
+          "correct": 86,
+          "median_call_ms": 290.4921250010375,
+          "paired_with_d3_mini_q8": {
+            "both": 82,
+            "identical_answers": 85,
+            "other_only": 1,
+            "variant_only": 4
+          },
+          "rss_peak_mib": 6811.4375,
+          "seal_sha256": "5fe94ecb7b0ba899efddaba2b52fb85663586429bd731cfa14d94c9ffbdea7a0",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 58,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3miniQ4Metal": {
+          "correct": 81,
+          "median_call_ms": 165.15345799416536,
+          "paired_with_d3_mini_q8": {
+            "both": 81,
+            "identical_answers": 88,
+            "other_only": 2,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4040.609375,
+          "seal_sha256": "6e2b51a4eeeafc58e9cc99c08dabcfae61134e39a502495686cc737d464cf56a",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 54,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3miniQ8Metal": {
+          "correct": 83,
+          "median_call_ms": 161.6463755053701,
+          "rss_peak_mib": 5424.34375,
+          "seal_sha256": "5a0f19f25ed2375cc6bfcf30a5a1e8b4c63334b477999de0204945eef92e8971",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 55,
+          "test_total": 62,
+          "total": 90
+        }
+      }
+    },
+    "facade-routing-hitl-v1": {
+      "cases": 90,
+      "dataset_sha256": "0bd9506d617d5d1bd1df08212c8c453a48064e8d00d61b206d647d75c2c16382",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 72,
+          "median_call_ms": 292.35064549993695,
+          "paired_with_d3_mini_q8": {
+            "both": 70,
+            "identical_answers": 84,
+            "other_only": 1,
+            "variant_only": 2
+          },
+          "paired_with_same_model": {
+            "both": 72,
+            "identical_answers": 88,
+            "other_only": 1,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5166.125,
+          "seal_sha256": "cc0c897285d83cc9d3470b1ca1173b60dff4f444680858e6be85f2fd4f3e6a55",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 48,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3FlashMUzu": {
+          "correct": 71,
+          "median_call_ms": 173.1761664999567,
+          "paired_with_d3_mini_q8": {
+            "both": 69,
+            "identical_answers": 82,
+            "other_only": 2,
+            "variant_only": 2
+          },
+          "paired_with_same_model": {
+            "both": 71,
+            "identical_answers": 85,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4321.6875,
+          "seal_sha256": "c4133381f004f978e3d511b8210f6f02667c32efeaf7a5aadecbad9b6122b72f",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 47,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3FlashQ4Metal": {
+          "correct": 73,
+          "median_call_ms": 299.63089599914383,
+          "paired_with_d3_mini_q8": {
+            "both": 71,
+            "identical_answers": 86,
+            "other_only": 0,
+            "variant_only": 2
+          },
+          "rss_peak_mib": 6816.625,
+          "seal_sha256": "e2850f925dbe248a696040599ee92c5bebd9a435db2622854f72345011780e2c",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 49,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3miniQ4Metal": {
+          "correct": 69,
+          "median_call_ms": 172.61179149500094,
+          "paired_with_d3_mini_q8": {
+            "both": 69,
+            "identical_answers": 87,
+            "other_only": 2,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4042.96875,
+          "seal_sha256": "c8ef9c5d60f7df98cbd005a5b83f449030fe3b530ba94119e13ae5bab03cdc73",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 46,
+          "test_total": 62,
+          "total": 90
+        },
+        "D3miniQ8Metal": {
+          "correct": 71,
+          "median_call_ms": 167.56879150489112,
+          "rss_peak_mib": 5426.578125,
+          "seal_sha256": "1a16a9e5f4ea4e39b5b0e7849d3bd1db285c6055522d7280fd84e963b6fb16ca",
+          "statuses": {
+            "ok": 90
+          },
+          "test_correct": 47,
+          "test_total": 62,
+          "total": 90
+        }
+      }
+    },
+    "facade-routing-v1": {
+      "cases": 80,
+      "dataset_sha256": "03f30a621298ecb45f78aefc50e048b6737024245a49a347dd982e28bca72c18",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 79,
+          "median_call_ms": 284.28691700037234,
+          "paired_with_d3_mini_q8": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "paired_with_same_model": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 5163.4375,
+          "seal_sha256": "d99a9af1ce266408dd436a75b17e20ba98ef65b52be28727f016ac8c39fa3c75",
+          "statuses": {
+            "ok": 80
+          },
+          "test_correct": 47,
+          "test_total": 48,
+          "total": 80
+        },
+        "D3FlashMUzu": {
+          "correct": 79,
+          "median_call_ms": 156.9528119999859,
+          "paired_with_d3_mini_q8": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "paired_with_same_model": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4321.921875,
+          "seal_sha256": "99effa662ec1de93f95f6dbf2b057d1987d96c7a1f7c17c2c965f1ff73cead1e",
+          "statuses": {
+            "ok": 80
+          },
+          "test_correct": 47,
+          "test_total": 48,
+          "total": 80
+        },
+        "D3FlashQ4Metal": {
+          "correct": 79,
+          "median_call_ms": 292.16547901160084,
+          "paired_with_d3_mini_q8": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 6812.015625,
+          "seal_sha256": "240e15d76a71a92edc58aee30e74c9b8dd828ea512d1e6aa8c60d91c3a0383fb",
+          "statuses": {
+            "ok": 80
+          },
+          "test_correct": 47,
+          "test_total": 48,
+          "total": 80
+        },
+        "D3miniQ4Metal": {
+          "correct": 79,
+          "median_call_ms": 167.12535450642463,
+          "paired_with_d3_mini_q8": {
+            "both": 79,
+            "identical_answers": 80,
+            "other_only": 0,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4043.078125,
+          "seal_sha256": "1dc832b1168a0f20f88c85764d3062e854cefec381ace286d243f24a4cd69ad3",
+          "statuses": {
+            "ok": 80
+          },
+          "test_correct": 47,
+          "test_total": 48,
+          "total": 80
+        },
+        "D3miniQ8Metal": {
+          "correct": 79,
+          "median_call_ms": 161.36695799650624,
+          "rss_peak_mib": 5422.71875,
+          "seal_sha256": "b864a3fd6b55b601586a5a6120bb461872c80457cf7ef74a2869f7a5c3c8e554",
+          "statuses": {
+            "ok": 80
+          },
+          "test_correct": 47,
+          "test_total": 48,
+          "total": 80
+        }
+      }
+    },
+    "passage-relevance-v2": {
+      "cases": 512,
+      "dataset_sha256": "f95b3a604af5c1762ac5a59e096f35de6c88ff7a601e67c5483cf87516f154a0",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 396,
+          "median_call_ms": 201.54056250021313,
+          "paired_with_d3_mini_q8": {
+            "both": 390,
+            "identical_answers": 479,
+            "other_only": 16,
+            "variant_only": 6
+          },
+          "paired_with_same_model": {
+            "both": 379,
+            "identical_answers": 493,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 17
+          },
+          "rss_peak_mib": 5168.34375,
+          "seal_sha256": "c473417eb2cdfd421619c46659031d01d09fdd342ca6df9dc632a85450d7e747",
+          "statuses": {
+            "ok": 512
+          },
+          "test_correct": 197,
+          "test_total": 256,
+          "total": 512
+        },
+        "D3FlashMUzu": {
+          "correct": 387,
+          "median_call_ms": 136.2277500001028,
+          "paired_with_d3_mini_q8": {
+            "both": 385,
+            "identical_answers": 477,
+            "other_only": 21,
+            "variant_only": 2
+          },
+          "paired_with_same_model": {
+            "both": 379,
+            "identical_answers": 499,
+            "other_only": 2,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 8
+          },
+          "rss_peak_mib": 4321.46875,
+          "seal_sha256": "bea40581cf43553af87cfb18d5c104cbc6e8ab44b47ec945202f250321fc949a",
+          "statuses": {
+            "ok": 512
+          },
+          "test_correct": 189,
+          "test_total": 256,
+          "total": 512
+        },
+        "D3FlashQ4Metal": {
+          "correct": 381,
+          "median_call_ms": 204.70377049787203,
+          "paired_with_d3_mini_q8": {
+            "both": 379,
+            "identical_answers": 471,
+            "other_only": 27,
+            "variant_only": 2
+          },
+          "rss_peak_mib": 6802.96875,
+          "seal_sha256": "4284d37e0d5cadcb10d17266ad5d17448ed7c456b46a73116df674c773989ebd",
+          "statuses": {
+            "ok": 512
+          },
+          "test_correct": 187,
+          "test_total": 256,
+          "total": 512
+        },
+        "D3miniQ4Metal": {
+          "correct": 406,
+          "median_call_ms": 111.59362499893177,
+          "paired_with_d3_mini_q8": {
+            "both": 404,
+            "identical_answers": 507,
+            "other_only": 2,
+            "variant_only": 2
+          },
+          "rss_peak_mib": 4045.796875,
+          "seal_sha256": "08fa175221487986e76594dd7fc2e4171e1c774ae37398e530bb381eb6ed01a6",
+          "statuses": {
+            "ok": 512
+          },
+          "test_correct": 200,
+          "test_total": 256,
+          "total": 512
+        },
+        "D3miniQ8Metal": {
+          "correct": 406,
+          "median_call_ms": 110.05404149182141,
+          "rss_peak_mib": 5429.71875,
+          "seal_sha256": "d6ece661c49d31abaac03fef3832aa74b9acdde185b8852c7151f209ea49de36",
+          "statuses": {
+            "ok": 512
+          },
+          "test_correct": 200,
+          "test_total": 256,
+          "total": 512
+        }
+      }
+    },
+    "physics-choice-v1": {
+      "cases": 48,
+      "dataset_sha256": "e21cd2e0f4e35465b56158ba1fa07c8d8203be81a969c6edf4b7630d2f0d7307",
+      "variants": {
+        "D3FlashIQ4XSMetal": {
+          "correct": 40,
+          "median_call_ms": 193.9071460001287,
+          "paired_with_d3_mini_q8": {
+            "both": 36,
+            "identical_answers": 41,
+            "other_only": 3,
+            "variant_only": 4
+          },
+          "paired_with_same_model": {
+            "both": 39,
+            "identical_answers": 45,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 1
+          },
+          "rss_peak_mib": 5150.546875,
+          "seal_sha256": "a700ee5f1f7ecdf4ec5c5a3823c6b03d66bc00bbe122a7d4b1d2334176313099",
+          "statuses": {
+            "ok": 48
+          },
+          "test_correct": 32,
+          "test_total": 36,
+          "total": 48
+        },
+        "D3FlashMUzu": {
+          "correct": 40,
+          "median_call_ms": 121.31735449997905,
+          "paired_with_d3_mini_q8": {
+            "both": 36,
+            "identical_answers": 41,
+            "other_only": 3,
+            "variant_only": 4
+          },
+          "paired_with_same_model": {
+            "both": 39,
+            "identical_answers": 46,
+            "other_only": 0,
+            "variant": "D3FlashQ4Metal",
+            "variant_only": 1
+          },
+          "rss_peak_mib": 4321.59375,
+          "seal_sha256": "063b279bd35910bde352bd0c601a810f7c779845340403bcbb990b3372de84e5",
+          "statuses": {
+            "ok": 48
+          },
+          "test_correct": 32,
+          "test_total": 36,
+          "total": 48
+        },
+        "D3FlashQ4Metal": {
+          "correct": 39,
+          "median_call_ms": 196.7695210041711,
+          "paired_with_d3_mini_q8": {
+            "both": 36,
+            "identical_answers": 42,
+            "other_only": 3,
+            "variant_only": 3
+          },
+          "rss_peak_mib": 6802.546875,
+          "seal_sha256": "fe7f4845386915c5778d32c23db6bcaea0204f6abb22e01da23defd55b2de9b0",
+          "statuses": {
+            "ok": 48
+          },
+          "test_correct": 32,
+          "test_total": 36,
+          "total": 48
+        },
+        "D3miniQ4Metal": {
+          "correct": 36,
+          "median_call_ms": 111.0978119977517,
+          "paired_with_d3_mini_q8": {
+            "both": 36,
+            "identical_answers": 45,
+            "other_only": 3,
+            "variant_only": 0
+          },
+          "rss_peak_mib": 4033.9375,
+          "seal_sha256": "cf8e3d478727227209e4c58d19755a243828e9abef1b4c3e4a7aea3366efc5c4",
+          "statuses": {
+            "ok": 48
+          },
+          "test_correct": 30,
+          "test_total": 36,
+          "total": 48
+        },
+        "D3miniQ8Metal": {
+          "correct": 39,
+          "median_call_ms": 103.72266700142063,
+          "rss_peak_mib": 5414.5,
+          "seal_sha256": "0c4a474d27c105e7898c3d7c3f143eb6fde4991ea396d8526d600f34e73e71b0",
+          "statuses": {
+            "ok": 48
+          },
+          "test_correct": 32,
+          "test_total": 36,
+          "total": 48
+        }
+      }
+    }
+  },
+  "qualification": "exploratory; deployment comparison (weights format, quantization and engine together)",
+  "schema_version": "deposium.deployment-variants-public/v1",
+  "timing": {
+    "context-choice-v1": {
+      "D3FlashIQ4XSMetal": {
+        "median_of_round_medians_ms": 194.777333500042,
+        "round_median_range_ms": [
+          193.99189549994844,
+          194.83914549982728
+        ],
+        "rounds": [
+          {
+            "correct": 121,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 204.3733330001487,
+            "median_ms": 194.777333500042,
+            "p95_ms": 200.8905840002626,
+            "round": "1",
+            "rss_peak_mib": 5150.75,
+            "seal_sha256": "b4d36b32cbf00ee0006228944016af98b7d6aea245d3e8451c44eb33c185737b"
+          },
+          {
+            "correct": 121,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 204.45729200037022,
+            "median_ms": 194.83914549982728,
+            "p95_ms": 200.14612500017392,
+            "round": "2",
+            "rss_peak_mib": 5152.84375,
+            "seal_sha256": "d92b5bbcdf60f4b76502786ae7e818657cfc614e1a46e8e1161d7fd39ef374d4"
+          },
+          {
+            "correct": 121,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 203.72620799935248,
+            "median_ms": 193.99189549994844,
+            "p95_ms": 200.11599999997998,
+            "round": "3",
+            "rss_peak_mib": 5151.40625,
+            "seal_sha256": "ccf36e5110fd9cc4042dcece95cce2e84b97e3c2d69f3118342584ef8422a717"
+          }
+        ]
+      },
+      "D3FlashMUzu": {
+        "median_of_round_medians_ms": 121.61310399994818,
+        "round_median_range_ms": [
+          121.20764549990781,
+          122.97335400012344
+        ],
+        "rounds": [
+          {
+            "correct": 118,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 142.06666600011886,
+            "median_ms": 121.20764549990781,
+            "p95_ms": 132.34566599999198,
+            "round": "1",
+            "rss_peak_mib": 4325.28125,
+            "seal_sha256": "f73a0bef03f9e16c9075d7bf8a71d83203ccb1492c2f584dc9490e3f447946d0"
+          },
+          {
+            "correct": 118,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 143.67650000008325,
+            "median_ms": 121.61310399994818,
+            "p95_ms": 132.88045899980716,
+            "round": "2",
+            "rss_peak_mib": 4324.828125,
+            "seal_sha256": "608b4dddbc2f3a6f814e0d3bba4b034f5a37ffc280de84ed88af3f11bee72988"
+          },
+          {
+            "correct": 118,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 141.53712500001348,
+            "median_ms": 122.97335400012344,
+            "p95_ms": 133.15483299993502,
+            "round": "3",
+            "rss_peak_mib": 4324.59375,
+            "seal_sha256": "fa26d83503207bc11a2efcce56c78b43613f4d3d7be8978f8538b42dac2e1085"
+          }
+        ]
+      },
+      "D3FlashQ4Metal": {
+        "median_of_round_medians_ms": 199.4107919963426,
+        "round_median_range_ms": [
+          197.42129150108667,
+          199.911041498126
+        ],
+        "rounds": [
+          {
+            "correct": 122,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 209.26712499931455,
+            "median_ms": 197.42129150108667,
+            "p95_ms": 204.93112498661503,
+            "round": "1",
+            "rss_peak_mib": 6802.140625,
+            "seal_sha256": "61db9609fb2634e92c27f1956a869f2633e6da909aeffba1a1c7b4141bbeaec6"
+          },
+          {
+            "correct": 122,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 210.15462499053683,
+            "median_ms": 199.911041498126,
+            "p95_ms": 206.27312500437256,
+            "round": "2",
+            "rss_peak_mib": 6800.921875,
+            "seal_sha256": "2391531c7aaf3438cab7a26c21b21c38be0913adbfc05dfe3132f12a84d88053"
+          },
+          {
+            "correct": 122,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 208.93541700206697,
+            "median_ms": 199.4107919963426,
+            "p95_ms": 205.67024999763817,
+            "round": "3",
+            "rss_peak_mib": 6801.328125,
+            "seal_sha256": "f72e01417132e6d9fadd995c1273cb36befa025022486c77101d843d8fffa7a2"
+          }
+        ]
+      },
+      "D3miniQ4Metal": {
+        "median_of_round_medians_ms": 108.50154149375157,
+        "round_median_range_ms": [
+          107.08270850591362,
+          108.84304199862527
+        ],
+        "rounds": [
+          {
+            "correct": 117,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 115.14587499550544,
+            "median_ms": 107.08270850591362,
+            "p95_ms": 111.12337499798741,
+            "round": "1",
+            "rss_peak_mib": 4034.0625,
+            "seal_sha256": "d1d97d218ccaa3469c6bb19860fcbf414f6b5f5951f37a15314f57dd9881965d"
+          },
+          {
+            "correct": 117,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 116.33900000015274,
+            "median_ms": 108.50154149375157,
+            "p95_ms": 112.827582997852,
+            "round": "2",
+            "rss_peak_mib": 4033.28125,
+            "seal_sha256": "83400f35882f342e417a4b81d6187beda8e4847000c83d4251e2555f9b1d2bc2"
+          },
+          {
+            "correct": 117,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 118.07912499352824,
+            "median_ms": 108.84304199862527,
+            "p95_ms": 112.73745899961796,
+            "round": "3",
+            "rss_peak_mib": 4036.8125,
+            "seal_sha256": "ad2ce1568e382a94475c976f069665c8c0d7e368e55e415bb1d7825b89967769"
+          }
+        ]
+      },
+      "D3miniQ8Metal": {
+        "median_of_round_medians_ms": 105.99064599955454,
+        "round_median_range_ms": [
+          105.8878955009277,
+          106.34470849618083
+        ],
+        "rounds": [
+          {
+            "correct": 119,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 114.96116599300876,
+            "median_ms": 105.8878955009277,
+            "p95_ms": 109.98466599266976,
+            "round": "1",
+            "rss_peak_mib": 5416.3125,
+            "seal_sha256": "388e2132df0087fe5efc6508288f645131aaa6b58c72db7a8856d4088e9bd3d0"
+          },
+          {
+            "correct": 119,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 115.32916700525675,
+            "median_ms": 106.34470849618083,
+            "p95_ms": 110.25987500033807,
+            "round": "2",
+            "rss_peak_mib": 5417.53125,
+            "seal_sha256": "bcc3493018718e3c0775e2c7faa590d9c2f8446abf25fa27b238d1503ae69646"
+          },
+          {
+            "correct": 119,
+            "count": 132,
+            "identical_to_main_pass": 132,
+            "max_ms": 114.89620800421108,
+            "median_ms": 105.99064599955454,
+            "p95_ms": 110.7858750037849,
+            "round": "3",
+            "rss_peak_mib": 5415.953125,
+            "seal_sha256": "f310fb0a34cecf307b2d2487234c50c3f048cd04fdd7e094095705f7d306d500"
+          }
+        ]
+      }
+    },
+    "facade-routing-v1": {
+      "D3FlashIQ4XSMetal": {
+        "median_of_round_medians_ms": 284.69579150032587,
+        "round_median_range_ms": [
+          283.31970849967547,
+          284.8490420001326
+        ],
+        "rounds": [
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 298.74137499973585,
+            "median_ms": 284.69579150032587,
+            "p95_ms": 290.4640830001881,
+            "round": "1",
+            "rss_peak_mib": 5161.6875,
+            "seal_sha256": "117e20319fe50bb5abda23bdf6eb16f90cd7b1d5bddf09a310ef05ee61714c4e"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 299.9947919997794,
+            "median_ms": 284.8490420001326,
+            "p95_ms": 290.6358329992145,
+            "round": "2",
+            "rss_peak_mib": 5162.0625,
+            "seal_sha256": "457932d5f5e59d0737f3b2b07177d07158f8ba8cbd42b1503d2449dd1a8468e2"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 298.27537500023027,
+            "median_ms": 283.31970849967547,
+            "p95_ms": 288.81533300045703,
+            "round": "3",
+            "rss_peak_mib": 5159.78125,
+            "seal_sha256": "12377523d4c7d689056c3a269e5fd3e7f62419f9367613b5b97faa6a862e2b16"
+          }
+        ]
+      },
+      "D3FlashMUzu": {
+        "median_of_round_medians_ms": 156.68904149993068,
+        "round_median_range_ms": [
+          156.6743124999448,
+          157.58247899998423
+        ],
+        "rounds": [
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 175.21604200010188,
+            "median_ms": 157.58247899998423,
+            "p95_ms": 166.83629199997085,
+            "round": "1",
+            "rss_peak_mib": 4320.890625,
+            "seal_sha256": "81a0dee2e0f708b4e79ea10530ca3f8e2d996032aa79a93d85d50395e5fc636d"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 172.07966699970711,
+            "median_ms": 156.6743124999448,
+            "p95_ms": 168.53620800020508,
+            "round": "2",
+            "rss_peak_mib": 4320.671875,
+            "seal_sha256": "e7ac059019bd4f458e4a0a56e3dd9807d4f2bf49c3a88c394d29e1d22e67e35e"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 173.44387499997538,
+            "median_ms": 156.68904149993068,
+            "p95_ms": 167.7631669999755,
+            "round": "3",
+            "rss_peak_mib": 4320.421875,
+            "seal_sha256": "24c072805b1411bee789a257b55a9dc4fdf56e751ac49475a3a7189660141b7b"
+          }
+        ]
+      },
+      "D3FlashQ4Metal": {
+        "median_of_round_medians_ms": 290.6875625048997,
+        "round_median_range_ms": [
+          289.03158299362985,
+          291.25856200698763
+        ],
+        "rounds": [
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 303.92158299218863,
+            "median_ms": 289.03158299362985,
+            "p95_ms": 295.47695801011287,
+            "round": "1",
+            "rss_peak_mib": 6812.703125,
+            "seal_sha256": "e95ecd9dc3bf87f7c7180e181d306aa8a6a706e13787227a2959141517acfaf8"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 308.2265420089243,
+            "median_ms": 291.25856200698763,
+            "p95_ms": 298.4974579885602,
+            "round": "2",
+            "rss_peak_mib": 6812.46875,
+            "seal_sha256": "5e02642343ccaf1103f21becb952ec793b51202ec0c295f5510d5ff28f486c7b"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 306.1619159998372,
+            "median_ms": 290.6875625048997,
+            "p95_ms": 297.4740419886075,
+            "round": "3",
+            "rss_peak_mib": 6812.4375,
+            "seal_sha256": "9ca4ea6efc5474d02b5509eaedbe9dc3b542677d9ae1ab785b6fcf46d59d45b3"
+          }
+        ]
+      },
+      "D3miniQ4Metal": {
+        "median_of_round_medians_ms": 166.67124999366933,
+        "round_median_range_ms": [
+          166.1555419996148,
+          167.5768955028616
+        ],
+        "rounds": [
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 180.1160000031814,
+            "median_ms": 166.1555419996148,
+            "p95_ms": 171.21700001007412,
+            "round": "1",
+            "rss_peak_mib": 4039.203125,
+            "seal_sha256": "0ec0ac6ab2d224f2be2325c7ee663e2416786a9f5edf65453bdd1d1fc3d4b211"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 183.07220800488722,
+            "median_ms": 167.5768955028616,
+            "p95_ms": 172.28241699922364,
+            "round": "2",
+            "rss_peak_mib": 4043.6875,
+            "seal_sha256": "147a6e416e68ff4d2d0bedda0878b45eb76f498a3254af288f9f779777529c59"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 180.53770800179336,
+            "median_ms": 166.67124999366933,
+            "p95_ms": 172.51520800346043,
+            "round": "3",
+            "rss_peak_mib": 4040.875,
+            "seal_sha256": "4a37e12df2f1004832c625cf9347300421c5b97ff3323261682e5bcbda478f52"
+          }
+        ]
+      },
+      "D3miniQ8Metal": {
+        "median_of_round_medians_ms": 163.37641649442958,
+        "round_median_range_ms": [
+          162.61247899819864,
+          164.17341649503214
+        ],
+        "rounds": [
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 175.97358400234953,
+            "median_ms": 162.61247899819864,
+            "p95_ms": 167.65754199877847,
+            "round": "1",
+            "rss_peak_mib": 5424.546875,
+            "seal_sha256": "91612775e76578a9b442b8ce0c57f67f0d269825f5363c9d76ab3f13546f9bf5"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 176.66545799875166,
+            "median_ms": 163.37641649442958,
+            "p95_ms": 168.22054200747516,
+            "round": "2",
+            "rss_peak_mib": 5421.671875,
+            "seal_sha256": "edd793a5270ae110b877366915169c740621884269b60f7d3a0c809fc9d78c6b"
+          },
+          {
+            "correct": 79,
+            "count": 80,
+            "identical_to_main_pass": 80,
+            "max_ms": 177.27245899732225,
+            "median_ms": 164.17341649503214,
+            "p95_ms": 168.7608329957584,
+            "round": "3",
+            "rss_peak_mib": 5421.9375,
+            "seal_sha256": "1633e580f22d4ee8221be82de03a2b63093baf721add19755dac2d68ed1b3cea"
+          }
+        ]
+      }
+    }
+  },
+  "timing_protocol": "three interleaved rounds per timing pack after the main passes; each round starts every variant once in a rotated order, one fresh server per pass; same Mac, same loopback HTTP boundary; the Uzu 0.7.7 rounds ran on 2 December 2026, interleaved with Uzu 0.6.15 (UZU_077_D3_FLASH_M_PROTOCOL_20261202.md), the llama.cpp rounds on 1 November; the D3 Flash IQ4_XS rounds ran on 3 December 2026, interleaved with D3 Flash Q4_K_M (D3_FLASH_IQ4XS_PROTOCOL_20261203.md)",
+  "variants": {
+    "D3FlashIQ4XSMetal": {
+      "assets_manifest": "profiles/d3-flash-iq4xs-artemis-assets.json",
+      "backend_observed": "metal",
+      "backend_requested": "metal",
+      "egress_isolated": null,
+      "kind": "gguf",
+      "runtime": {
+        "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+        "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546"
+      }
+    },
+    "D3FlashMUzu": {
+      "assets_manifest": "profiles/d3-flash-m-uzu-0bc9039-assets.json",
+      "backend_observed": null,
+      "backend_requested": "metal",
+      "egress_isolated": false,
+      "kind": "uzu",
+      "runtime": {
+        "binary_sha256": "67c7c7ddde78c200ea172ed80bdeb60c34617739d19b34eb4f7a24bb7a5a6c3e",
+        "uzu_revision": "087e511bb7f2db6c992c421bdef5ded2a20d4d0d"
+      }
+    },
+    "D3FlashQ4Metal": {
+      "assets_manifest": "profiles/d3-flash-q4-assets.json",
+      "backend_observed": "metal",
+      "backend_requested": "metal",
+      "egress_isolated": null,
+      "kind": "gguf",
+      "runtime": {
+        "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+        "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546"
+      }
+    },
+    "D3miniQ4Metal": {
+      "assets_manifest": "profiles/d3-mini-q4-assets.json",
+      "backend_observed": "metal",
+      "backend_requested": "metal",
+      "egress_isolated": null,
+      "kind": "gguf",
+      "runtime": {
+        "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+        "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546"
+      }
+    },
+    "D3miniQ8Metal": {
+      "assets_manifest": "profiles/d3-mini-q8-assets.json",
+      "backend_observed": "metal",
+      "backend_requested": "metal",
+      "egress_isolated": null,
+      "kind": "gguf",
+      "runtime": {
+        "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+        "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546"
+      }
+    }
+  }
+}

@@ -54,17 +54,18 @@ REVIEW_PACKS = {"passage-relevance-v2": "f95b3a604af5c1762ac5a59e096f35de6c88ff7
                 "facade-routing-hitl-v1": "0bd9506d617d5d1bd1df08212c8c453a48064e8d00d61b206d647d75c2c16382",
                 "facade-routing-hitl-8opt-v1": "50bc08928060a61ce32fb10f829b8bfb7544a2db36d3343a327bd97344fd3cc6"}
 # Deployment variants: D3 mini Q8/Q4 and D3 Flash Q4 GGUF on Metal, Mirai's 4-bit D3 Flash on Uzu.
-DEPLOYMENT = EVIDENCE + "deployment-variants-20261202/analysis.json"
+DEPLOYMENT = EVIDENCE + "deployment-variants-20261203/analysis.json"
 DEPLOYMENT_REPORT = "DEPLOYMENT_VARIANTS_RESULTS_20261101.md"
 UZU_REPORT = "UZU_077_D3_FLASH_M_RESULTS_20261202.md"  # Uzu row on 0.7.7 since 2 December 2026
 DEPLOYMENT_VARIANTS = {"D3miniQ8Metal": "D3 mini · Q8 Metal", "D3miniQ4Metal": "D3 mini · Q4 Metal",
-                       "D3FlashQ4Metal": "D3 flash · Q4 direct Metal", "D3FlashMUzu": "D3 flash · 4-bit Uzu"}
+                       "D3FlashQ4Metal": "D3 flash · Q4 direct Metal", "D3FlashMUzu": "D3 flash · 4-bit Uzu",
+                       "D3FlashIQ4XSMetal": "D3 flash · IQ4_XS Metal"}
 # The same variants on the routing tiers and review packs: complementary exports, merged by identity.
-FACADE_VARIANTS = {"easy": EVIDENCE + "deployment-variants-20261202/facade-easy.json",
-                   "advanced": EVIDENCE + "deployment-variants-20261202/facade-advanced.json",
-                   "complex": EVIDENCE + "deployment-variants-20261202/facade-complex.json"}
-REVIEW_VARIANTS = {"relevance": EVIDENCE + "deployment-variants-20261202/passage-relevance-v2.json",
-                   "hitl": EVIDENCE + "deployment-variants-20261202/facade-hitl.json"}
+FACADE_VARIANTS = {"easy": EVIDENCE + "deployment-variants-20261203/facade-easy.json",
+                   "advanced": EVIDENCE + "deployment-variants-20261203/facade-advanced.json",
+                   "complex": EVIDENCE + "deployment-variants-20261203/facade-complex.json"}
+REVIEW_VARIANTS = {"relevance": EVIDENCE + "deployment-variants-20261203/passage-relevance-v2.json",
+                   "hitl": EVIDENCE + "deployment-variants-20261203/facade-hitl.json"}
 # GLiClass v4 2B and 9B (MPS, BF16) on the same routing tiers and review packs, 11 November 2026.
 GLICLASS_REPORT = "GLICLASS_V4_2B_RESULTS_20261111.md"
 GLICLASS_IDS = {"GLiClass2BMps", "GLiClass9BMps"}
@@ -121,14 +122,18 @@ RECENT_INPUTS = (CAMPAIGN_MODULE, EVIDENCE + "clef-flash-20261029/analysis.json"
                  EVIDENCE + "facade-routing-tiers-20261101/complex.json", "docs/FACADE_ROUTING_TIERS_RESULTS_20261101.md",
                  EVIDENCE + "review-packs-20261101/passage-relevance-v2.json", EVIDENCE + "review-packs-20261101/facade-hitl.json",
                  "docs/PASSAGE_RELEVANCE_V2_RESULTS_20261101.md", "docs/FACADE_ROUTING_HITL_RESULTS_20261101.md",
-                 EVIDENCE + "deployment-variants-20261202/analysis.json", "docs/DEPLOYMENT_VARIANTS_RESULTS_20261101.md",
+                 EVIDENCE + "deployment-variants-20261203/analysis.json", "docs/DEPLOYMENT_VARIANTS_RESULTS_20261101.md",
                  "profiles/d3-mini-q4-assets.json", "profiles/d3-flash-m-uzu-assets.json",
                  "profiles/d3-flash-q4-assets.json", "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md",
                  "profiles/d3-flash-m-uzu-0bc9039-assets.json", "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md",
                  "docs/UZU_077_D3_FLASH_M_RESULTS_20261202.md", EVIDENCE + "uzu-077-20261202/analysis.json",
                  EVIDENCE + "deployment-variants-20261101/d3-mini-q4.json", EVIDENCE + "deployment-variants-20261101/d3-flash-q4.json",
-                 *(EVIDENCE + "deployment-variants-20261202/" + name for name in (
-                     "uzu-d3-flash-m.json", "facade-easy.json", "facade-advanced.json",
+                 EVIDENCE + "deployment-variants-20261202/uzu-d3-flash-m.json",
+                 "profiles/d3-flash-iq4xs-artemis-assets.json", "docs/D3_FLASH_IQ4XS_PROTOCOL_20261203.md",
+                 "docs/D3_FLASH_IQ4XS_RESULTS_20261203.md", EVIDENCE + "d3-flash-iq4xs-20261203/d3-flash-iq4xs.json",
+                 EVIDENCE + "d3-flash-iq4xs-20261203/analysis.json",
+                 *(EVIDENCE + "deployment-variants-20261203/" + name for name in (
+                     "facade-easy.json", "facade-advanced.json",
                      "facade-complex.json", "passage-relevance-v2.json", "facade-hitl.json")),
                  "docs/GLICLASS_V4_2B_PROTOCOL_20261111.md", "docs/GLICLASS_V4_2B_RESULTS_20261111.md",
                  "profiles/gliclass-v4-2b-assets.json", "profiles/gliclass-v4-2b-mps.json",
@@ -1579,7 +1584,7 @@ def render_at_a_glance(data):
 def render(data):
     lines = ["# Full results", "", "[README](../README.md) · [At a glance](#at-a-glance) · [Contents](#contents) · [Every model, every task](leaderboard/by-model/README.md) · "
              "[Passages and other campaigns](leaderboard/other-benchmarks.md) · [Proposed tool and model routing](INTENT_AND_MODEL_ROUTING.md)", "",
-             f"**{len(data['observations'])} context model/runtime observations through 11 November 2026**: 28 earlier observations, the macOS CPU D3 lite, Vela 2.0 0.3B, D3 nano and D3 mini runtimes, Clef Flash Q8, the direct upstream D3 Flash Q8 runtime, D3 lite, nano and mini Q8 on Metal, the deployment variants D3 mini Q4 and D3 Flash Q4 on Metal and D3 Flash 4-bit on Uzu, and GLiClass v4 2B and 9B (BF16, Apple MPS) on all nine closed-choice packs.",
+             f"**{len(data['observations'])} context model/runtime observations through 3 December 2026**: 28 earlier observations, the macOS CPU D3 lite, Vela 2.0 0.3B, D3 nano and D3 mini runtimes, Clef Flash Q8, the direct upstream D3 Flash Q8 runtime, D3 lite, nano and mini Q8 on Metal, the deployment variants D3 mini Q4, D3 Flash Q4 and the compact D3 Flash IQ4_XS on Metal and D3 Flash 4-bit on Uzu (0.7.7), and GLiClass v4 2B and 9B (BF16, Apple MPS) on all nine closed-choice packs.",
              "Rows identify observations, not independent model families. Gateway-backed and direct native binaries remain distinct. Repeated exports of the same sealed run are deduplicated;",
              "quantizations and devices remain separate. Rendering this page does not rerun or rescore models.", "",
              "**Exploratory evidence:** synthetic, agent-authored references and translations await human review.",

@@ -33,8 +33,10 @@ PACKS = ("facade-routing-v1", "facade-routing-advanced-v1", "facade-routing-comp
 VARIANTS = {"D3miniQ8Metal": ("gguf", "profiles/d3-mini-q8-assets.json"),
             "D3miniQ4Metal": ("gguf", "profiles/d3-mini-q4-assets.json"),
             "D3FlashQ4Metal": ("gguf", "profiles/d3-flash-q4-assets.json"),
-            "D3FlashMUzu": ("uzu", "profiles/d3-flash-m-uzu-assets.json")}
-SAME_MODEL = {"D3FlashMUzu": "D3FlashQ4Metal"}
+            "D3FlashMUzu": ("uzu", "profiles/d3-flash-m-uzu-assets.json"),
+            # Compact D3 Flash (turintech IQ4_XS), added on 3 December 2026; opt in with --with-iq4.
+            "D3FlashIQ4XSMetal": ("gguf", "profiles/d3-flash-iq4xs-artemis-assets.json")}
+SAME_MODEL = {"D3FlashMUzu": "D3FlashQ4Metal", "D3FlashIQ4XSMetal": "D3FlashQ4Metal"}
 TIMING_PACKS = ("context-choice-v1", "facade-routing-v1")
 ROUNDS = ("1", "2", "3")
 
@@ -113,8 +115,11 @@ def main():
     parser.add_argument("--timing", action="append", default=[], help="VARIANT:PACK:ROUND=ARCHIVE")
     parser.add_argument("--uzu-assets", default="profiles/d3-flash-m-uzu-assets.json",
                         choices=("profiles/d3-flash-m-uzu-assets.json", "profiles/d3-flash-m-uzu-0bc9039-assets.json"))
+    parser.add_argument("--with-iq4", action="store_true", help="include the compact D3 Flash IQ4_XS variant")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if not args.with_iq4:
+        VARIANTS.pop("D3FlashIQ4XSMetal")
     VARIANTS["D3FlashMUzu"] = ("uzu", args.uzu_assets)
     try:
         require(not args.output.exists(), "refusing to overwrite the output")
@@ -138,7 +143,9 @@ def main():
                                    "variant once in a rotated order, one fresh server per pass; same Mac, same loopback HTTP boundary"
                                    + ("" if args.uzu_assets == "profiles/d3-flash-m-uzu-assets.json" else
                                       "; the Uzu 0.7.7 rounds ran on 2 December 2026, interleaved with Uzu 0.6.15 "
-                                      "(UZU_077_D3_FLASH_M_PROTOCOL_20261202.md), the llama.cpp rounds on 1 November")),
+                                      "(UZU_077_D3_FLASH_M_PROTOCOL_20261202.md), the llama.cpp rounds on 1 November")
+                                   + ("; the D3 Flash IQ4_XS rounds ran on 3 December 2026, interleaved with D3 Flash Q4_K_M "
+                                      "(D3_FLASH_IQ4XS_PROTOCOL_20261203.md)" if args.with_iq4 else "")),
                "qualification": "exploratory; deployment comparison (weights format, quantization and engine together)"}
         for pack in PACKS:
             payload = (ROOT / "datasets" / pack / "cases.jsonl").read_bytes()

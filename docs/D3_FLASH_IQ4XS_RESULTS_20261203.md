@@ -59,6 +59,21 @@ The two files run at the same speed on Metal, within about 1%. Every
 round repeats its main-pass answers exactly. Today's Q4_K_M passes also
 reproduce its 1 November answers on all 212 cases.
 
+## Passage evidence
+
+Added by a dated amendment after the reading, so that the file is a full
+observation in [RESULTS.md](RESULTS.md) beside the Q4_K_M row:
+`passage-evidence-v1`, test split, 128 pools, 728 calls, all `ok`, 5.1 GiB.
+
+| Axis | Q4_K_M (1 Nov) | IQ4_XS (3 Dec) |
+|---|---:|---:|
+| Passage relevance /512 | 247 | 252 |
+| Claim support /768 | 430 | 466 |
+| Answerability /128 | **126** | 120 |
+
+Support gains 36 decisions; answerability loses 6 (it is still third of the
+14 observations on that axis). This phase does not enter the reading rule.
+
 ## Reading and next step
 
 All three conditions of the rule are met: every case `ok`, TEST 657 ≥ 643,
