@@ -653,7 +653,7 @@ class FullResultsTests(unittest.TestCase):
         deployment = self.data["deployment"]
         self.assertEqual(set(deployment["variants"]), set(results.DEPLOYMENT_VARIANTS))
         facade = deployment["packs"]["facade-routing-v1"]["variants"]
-        self.assertEqual((facade["D3miniQ4Metal"]["correct"], facade["D3FlashMUzu"]["correct"]), (79, 78))
+        self.assertEqual((facade["D3miniQ4Metal"]["correct"], facade["D3FlashMUzu"]["correct"]), (79, 79))
         self.assertEqual(facade["D3FlashMUzu"]["paired_with_same_model"]["variant"], "D3FlashQ4Metal")
         self.assertEqual({len(v["rounds"]) for t_ in deployment["timing"].values() for v in t_.values()}, {3})
         text = results.render(self.data)
@@ -712,7 +712,7 @@ class FullResultsTests(unittest.TestCase):
         with self.changed_json(results.REVIEW_VARIANTS["hitl"], lambda d: d["candidates"].pop()):
             with self.assertRaisesRegex(ValueError, "changed hitl variant roster"):
                 results.build(self.root)
-        uzu_export = "docs/evidence/deployment-variants-20261101/uzu-d3-flash-m.json"
+        uzu_export = "docs/evidence/deployment-variants-20261202/uzu-d3-flash-m.json"
         with self.changed_json(uzu_export, lambda d: d["runtime"].update(backend_observed="metal")):
             with self.assertRaisesRegex(ValueError, "Uzu runtime identity mismatch"):
                 results.build(self.root)

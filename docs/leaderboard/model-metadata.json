@@ -978,12 +978,18 @@
         }
       },
       "runtime_group": "apple_uzu",
-      "precision": "INT4 group-64 (YAQA), Mirai pack trymirai/d3-flash-M",
+      "precision": "INT4 group-64 (YAQA), Mirai pack trymirai/d3-flash-M at 0bc9039f on Uzu 0.7.7",
       "hardware_group": "Apple M5 Pro (Metal requested, not reported by Uzu); 64 GiB unified memory",
-      "source_analysis": "docs/evidence/deployment-variants-20261101/uzu-d3-flash-m.json",
-      "observed_date": "2026-11-01",
+      "source_analysis": "docs/evidence/deployment-variants-20261202/uzu-d3-flash-m.json",
+      "observed_date": "2026-12-02",
       "date_label": null,
       "evidence": [
+        {
+          "path": "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md"
+        },
+        {
+          "path": "docs/UZU_077_D3_FLASH_M_RESULTS_20261202.md"
+        },
         {
           "path": "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md"
         },

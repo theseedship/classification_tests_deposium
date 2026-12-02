@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 SCHEMA = "deposium.uzu-campaign-public/v1"
-PROTOCOL = "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md"
-ASSETS = "profiles/d3-flash-m-uzu-assets.json"
+# Reviewed Uzu deployments: asset manifest -> protocol fixed before its predictions.
+DEPLOYMENTS = {"profiles/d3-flash-m-uzu-assets.json": "docs/UZU_D3_FLASH_M_PROTOCOL_20261101.md",
+               "profiles/d3-flash-m-uzu-0bc9039-assets.json": "docs/UZU_077_D3_FLASH_M_PROTOCOL_20261202.md"}
 
 
 def module(name, path):
@@ -43,8 +44,10 @@ def main():
     parser.add_argument("--hardware", required=True, help="public hardware class")
     parser.add_argument("--phase", action="append", required=True, help="PACK=PILOT_ARCHIVE")
     parser.add_argument("--private-analysis", required=True, type=Path, help="new ignored directory for derived rescores")
+    parser.add_argument("--assets", default="profiles/d3-flash-m-uzu-assets.json", choices=sorted(DEPLOYMENTS))
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    ASSETS, PROTOCOL = args.assets, DEPLOYMENTS[args.assets]
     gguf = module("gguf_export", "scripts/export-gguf-gpu-campaign.py")
     deployment = module("deployment_export", "scripts/export-deployment-variants.py")
     require = gguf.require

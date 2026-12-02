@@ -60,8 +60,10 @@ of the three round medians:
 ## Reading
 
 The reading rule fixed in the protocol is met: every case `ok`, TEST total
-647 against 646, no pack loses a TEST case. **Uzu 0.7.7 can replace 0.6.15 as
-the Uzu row on quality.** Its speed is worse, and the 2.6× advantage over
+647 against 646, no pack loses a TEST case. **Uzu 0.7.7 replaces 0.6.15 as
+the Uzu row of [RESULTS.md](RESULTS.md#deployment-variants-q4-and-uzu)**
+(aggregates in [deployment-variants-20261202](evidence/deployment-variants-20261202/),
+the llama.cpp variants unchanged from 1 November). Its speed is worse, and the 2.6× advantage over
 llama.cpp reported on 1 November becomes about 1.6× (context, 199/121) to
 1.9× (routing, 291/156). For on-device use, 0.6.15 with the 86f617b6 pack
 stays the faster Uzu deployment for as long as the old pack remains

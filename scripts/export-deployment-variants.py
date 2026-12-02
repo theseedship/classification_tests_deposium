@@ -111,8 +111,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", action="append", required=True, help="VARIANT:PACK=ARCHIVE")
     parser.add_argument("--timing", action="append", default=[], help="VARIANT:PACK:ROUND=ARCHIVE")
+    parser.add_argument("--uzu-assets", default="profiles/d3-flash-m-uzu-assets.json",
+                        choices=("profiles/d3-flash-m-uzu-assets.json", "profiles/d3-flash-m-uzu-0bc9039-assets.json"))
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    VARIANTS["D3FlashMUzu"] = ("uzu", args.uzu_assets)
     try:
         require(not args.output.exists(), "refusing to overwrite the output")
         archives = {}
@@ -132,7 +135,10 @@ def main():
                 "timing passes must cover every variant, timing pack and round")
         out = {"schema_version": SCHEMA, "variants": {}, "packs": {},
                "timing_protocol": ("three interleaved rounds per timing pack after the main passes; each round starts every "
-                                   "variant once in a rotated order, one fresh server per pass; same Mac, same loopback HTTP boundary"),
+                                   "variant once in a rotated order, one fresh server per pass; same Mac, same loopback HTTP boundary"
+                                   + ("" if args.uzu_assets == "profiles/d3-flash-m-uzu-assets.json" else
+                                      "; the Uzu 0.7.7 rounds ran on 2 December 2026, interleaved with Uzu 0.6.15 "
+                                      "(UZU_077_D3_FLASH_M_PROTOCOL_20261202.md), the llama.cpp rounds on 1 November")),
                "qualification": "exploratory; deployment comparison (weights format, quantization and engine together)"}
         for pack in PACKS:
             payload = (ROOT / "datasets" / pack / "cases.jsonl").read_bytes()
