@@ -58,3 +58,12 @@ from the interleaved rounds only and does not enter the rule.
 
 Raw archives stay under ignored `results/`; only reviewed aggregates are
 published. References are synthetic and agent-authored, pending human review.
+
+## Amendment, 3 December 2026, after the reading and before any passage prediction
+
+To publish the IQ4_XS file as a full observation in RESULTS.md beside the
+Q4_K_M row, it also runs the passage-evidence phase that the Q4_K_M ran on
+1 November: `passage-evidence-v1` (`35a8b898…`), test split, 128 pools and
+728 calls through the same `--task passages` path, envelope
+`small-gguf-8g-v1`. This phase does not enter the reading rule above, which is
+already decided; it is reported beside the Q4_K_M's passage scores.

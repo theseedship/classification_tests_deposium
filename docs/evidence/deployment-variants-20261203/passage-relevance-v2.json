@@ -1,0 +1,559 @@
+{
+  "candidates": [
+    {
+      "counts": {
+        "all": {
+          "correct": 406,
+          "total": 512
+        },
+        "by_class": {
+          "direct": {
+            "correct": 112,
+            "total": 112
+          },
+          "no_usable_evidence": {
+            "correct": 278,
+            "total": 384
+          },
+          "partial": {
+            "correct": 16,
+            "total": 16
+          }
+        },
+        "by_role": {
+          "base_variant": {
+            "correct": 0,
+            "total": 16
+          },
+          "binding_premise": {
+            "correct": 16,
+            "total": 16
+          },
+          "direct": {
+            "correct": 64,
+            "total": 64
+          },
+          "evidence_after_neutral_prefix": {
+            "correct": 16,
+            "total": 16
+          },
+          "evidence_outside_visible_projection": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_conflict": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_exception": {
+            "correct": 16,
+            "total": 16
+          },
+          "other_field": {
+            "correct": 16,
+            "total": 16
+          },
+          "other_rule": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_subject": {
+            "correct": 0,
+            "total": 32
+          },
+          "other_subject_same_number": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_zone": {
+            "correct": 3,
+            "total": 16
+          },
+          "sibling_variant": {
+            "correct": 16,
+            "total": 16
+          },
+          "unrelated": {
+            "correct": 121,
+            "total": 128
+          },
+          "wrong_component": {
+            "correct": 30,
+            "total": 32
+          },
+          "wrong_condition": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_quantity_and_unit": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_relation": {
+            "correct": 44,
+            "total": 48
+          }
+        },
+        "macro_accuracy": 0.9079861111111112,
+        "majority_baseline": 384,
+        "median_call_ms": 111.59362499893177,
+        "statuses": {
+          "ok": 512
+        },
+        "test": {
+          "correct": 200,
+          "total": 256
+        },
+        "test_by_class": {
+          "direct": {
+            "correct": 56,
+            "total": 56
+          },
+          "no_usable_evidence": {
+            "correct": 136,
+            "total": 192
+          },
+          "partial": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "test_macro_accuracy": 0.9027777777777778
+      },
+      "identities": [
+        {
+          "adapter": "systemone_local",
+          "assets_manifest": "profiles/d3-mini-q4-assets.json",
+          "backend": "metal",
+          "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+          "model_repo_id": "ggml-org/vllm-d3-mini-GGUF",
+          "model_revision": "e7230e2309c186c80182fbeed6fef70680b20c64",
+          "model_sha256": "ab3d4378c268f7f3238a63607af40c0cb516e4482278b01c2f48e9d0698ce522",
+          "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546",
+          "raw_sha256": "9e30dcdfe1744ac11988a96527ad237d9e4c3a13d77e41d12a5220ea1a754767",
+          "rss_peak_mib": 4045.796875,
+          "seal_sha256": "08fa175221487986e76594dd7fc2e4171e1c774ae37398e530bb381eb6ed01a6"
+        }
+      ],
+      "label": "D3miniQ4Metal"
+    },
+    {
+      "counts": {
+        "all": {
+          "correct": 381,
+          "total": 512
+        },
+        "by_class": {
+          "direct": {
+            "correct": 110,
+            "total": 112
+          },
+          "no_usable_evidence": {
+            "correct": 255,
+            "total": 384
+          },
+          "partial": {
+            "correct": 16,
+            "total": 16
+          }
+        },
+        "by_role": {
+          "base_variant": {
+            "correct": 0,
+            "total": 16
+          },
+          "binding_premise": {
+            "correct": 16,
+            "total": 16
+          },
+          "direct": {
+            "correct": 63,
+            "total": 64
+          },
+          "evidence_after_neutral_prefix": {
+            "correct": 15,
+            "total": 16
+          },
+          "evidence_outside_visible_projection": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_conflict": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_exception": {
+            "correct": 16,
+            "total": 16
+          },
+          "other_field": {
+            "correct": 13,
+            "total": 16
+          },
+          "other_rule": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_subject": {
+            "correct": 0,
+            "total": 32
+          },
+          "other_subject_same_number": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_zone": {
+            "correct": 0,
+            "total": 16
+          },
+          "sibling_variant": {
+            "correct": 16,
+            "total": 16
+          },
+          "unrelated": {
+            "correct": 110,
+            "total": 128
+          },
+          "wrong_component": {
+            "correct": 29,
+            "total": 32
+          },
+          "wrong_condition": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_quantity_and_unit": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_relation": {
+            "correct": 39,
+            "total": 48
+          }
+        },
+        "macro_accuracy": 0.8820684523809524,
+        "majority_baseline": 384,
+        "median_call_ms": 204.70377049787203,
+        "statuses": {
+          "ok": 512
+        },
+        "test": {
+          "correct": 187,
+          "total": 256
+        },
+        "test_by_class": {
+          "direct": {
+            "correct": 54,
+            "total": 56
+          },
+          "no_usable_evidence": {
+            "correct": 125,
+            "total": 192
+          },
+          "partial": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "test_macro_accuracy": 0.8717757936507936
+      },
+      "identities": [
+        {
+          "adapter": "systemone_local",
+          "assets_manifest": "profiles/d3-flash-q4-assets.json",
+          "backend": "metal",
+          "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+          "model_repo_id": "ggml-org/vllm-d3-flash-GGUF",
+          "model_revision": "3d53d13778bf8035e6e1e534ce489ed052ee5663",
+          "model_sha256": "8140de6f2e0939b435ac585ecdec97f4aef1545ff01d072fe7f7e4c88ebaa611",
+          "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546",
+          "raw_sha256": "1367c84eb4323f5d7c0a3de9f4821726c359cd1327ebdd73bc5cb0d07c06df4c",
+          "rss_peak_mib": 6802.96875,
+          "seal_sha256": "4284d37e0d5cadcb10d17266ad5d17448ed7c456b46a73116df674c773989ebd"
+        }
+      ],
+      "label": "D3FlashQ4Metal"
+    },
+    {
+      "counts": {
+        "all": {
+          "correct": 396,
+          "total": 512
+        },
+        "by_class": {
+          "direct": {
+            "correct": 108,
+            "total": 112
+          },
+          "no_usable_evidence": {
+            "correct": 272,
+            "total": 384
+          },
+          "partial": {
+            "correct": 16,
+            "total": 16
+          }
+        },
+        "by_role": {
+          "base_variant": {
+            "correct": 0,
+            "total": 16
+          },
+          "binding_premise": {
+            "correct": 16,
+            "total": 16
+          },
+          "direct": {
+            "correct": 63,
+            "total": 64
+          },
+          "evidence_after_neutral_prefix": {
+            "correct": 13,
+            "total": 16
+          },
+          "evidence_outside_visible_projection": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_conflict": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_exception": {
+            "correct": 16,
+            "total": 16
+          },
+          "other_field": {
+            "correct": 14,
+            "total": 16
+          },
+          "other_rule": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_subject": {
+            "correct": 0,
+            "total": 32
+          },
+          "other_subject_same_number": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_zone": {
+            "correct": 0,
+            "total": 16
+          },
+          "sibling_variant": {
+            "correct": 16,
+            "total": 16
+          },
+          "unrelated": {
+            "correct": 117,
+            "total": 128
+          },
+          "wrong_component": {
+            "correct": 31,
+            "total": 32
+          },
+          "wrong_condition": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_quantity_and_unit": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_relation": {
+            "correct": 46,
+            "total": 48
+          }
+        },
+        "macro_accuracy": 0.8908730158730158,
+        "majority_baseline": 384,
+        "median_call_ms": 201.54056250021313,
+        "statuses": {
+          "ok": 512
+        },
+        "test": {
+          "correct": 197,
+          "total": 256
+        },
+        "test_by_class": {
+          "direct": {
+            "correct": 53,
+            "total": 56
+          },
+          "no_usable_evidence": {
+            "correct": 136,
+            "total": 192
+          },
+          "partial": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "test_macro_accuracy": 0.8849206349206349
+      },
+      "identities": [
+        {
+          "adapter": "systemone_local",
+          "assets_manifest": "profiles/d3-flash-iq4xs-artemis-assets.json",
+          "backend": "metal",
+          "binary_sha256": "7f24d4d9065e7a56c530aebe1d8262478aef88ed750731e113dbcd9ac19edc30",
+          "model_repo_id": "turintech/d3-flash-Artemis-GGUF",
+          "model_revision": "a6787028c49eb4008c2a0643478b298f7aeab653",
+          "model_sha256": "acfe5d1b0b3d37ca4fe1a6855418908fc55f8c4ab192fcea702799a5493d44a6",
+          "native_revision": "efe3626b119ff81033e309c3ba07a770bef2c546",
+          "raw_sha256": "dd2f67bda1556d83fcfd7f3a226979104d5bb7924198bcdcfefe42516935e284",
+          "rss_peak_mib": 5168.34375,
+          "seal_sha256": "c473417eb2cdfd421619c46659031d01d09fdd342ca6df9dc632a85450d7e747"
+        }
+      ],
+      "label": "D3FlashIQ4XSMetal"
+    },
+    {
+      "counts": {
+        "all": {
+          "correct": 387,
+          "total": 512
+        },
+        "by_class": {
+          "direct": {
+            "correct": 110,
+            "total": 112
+          },
+          "no_usable_evidence": {
+            "correct": 261,
+            "total": 384
+          },
+          "partial": {
+            "correct": 16,
+            "total": 16
+          }
+        },
+        "by_role": {
+          "base_variant": {
+            "correct": 0,
+            "total": 16
+          },
+          "binding_premise": {
+            "correct": 16,
+            "total": 16
+          },
+          "direct": {
+            "correct": 63,
+            "total": 64
+          },
+          "evidence_after_neutral_prefix": {
+            "correct": 15,
+            "total": 16
+          },
+          "evidence_outside_visible_projection": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_conflict": {
+            "correct": 16,
+            "total": 16
+          },
+          "explicit_exception": {
+            "correct": 16,
+            "total": 16
+          },
+          "other_field": {
+            "correct": 13,
+            "total": 16
+          },
+          "other_rule": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_subject": {
+            "correct": 0,
+            "total": 32
+          },
+          "other_subject_same_number": {
+            "correct": 0,
+            "total": 16
+          },
+          "other_zone": {
+            "correct": 0,
+            "total": 16
+          },
+          "sibling_variant": {
+            "correct": 16,
+            "total": 16
+          },
+          "unrelated": {
+            "correct": 114,
+            "total": 128
+          },
+          "wrong_component": {
+            "correct": 30,
+            "total": 32
+          },
+          "wrong_condition": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_quantity_and_unit": {
+            "correct": 16,
+            "total": 16
+          },
+          "wrong_relation": {
+            "correct": 40,
+            "total": 48
+          }
+        },
+        "macro_accuracy": 0.8872767857142857,
+        "majority_baseline": 384,
+        "median_call_ms": 136.2277500001028,
+        "statuses": {
+          "ok": 512
+        },
+        "test": {
+          "correct": 189,
+          "total": 256
+        },
+        "test_by_class": {
+          "direct": {
+            "correct": 55,
+            "total": 56
+          },
+          "no_usable_evidence": {
+            "correct": 126,
+            "total": 192
+          },
+          "partial": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "test_macro_accuracy": 0.8794642857142857
+      },
+      "identities": [
+        {
+          "adapter": "uzu_local",
+          "assets_manifest": "profiles/d3-flash-m-uzu-0bc9039-assets.json",
+          "backend": "uzu",
+          "backend_requested": "metal",
+          "binary_sha256": "67c7c7ddde78c200ea172ed80bdeb60c34617739d19b34eb4f7a24bb7a5a6c3e",
+          "model_repo_id": "trymirai/d3-flash-M",
+          "model_revision": "0bc9039f2d6bbd0c2ae87ac8930ca07f7a2a0339",
+          "model_sha256": "73dd9dcf79fe0d1d60be7fbb7bfca98fb77c3f3495c5286d7a6e16f6b27b1b3d",
+          "raw_sha256": "2339a9aa4ee49de9ec3d278409ae48e71017bfeb7e9131c2e2c4d24a1c11ab0e",
+          "rss_peak_mib": 4321.46875,
+          "seal_sha256": "bea40581cf43553af87cfb18d5c104cbc6e8ab44b47ec945202f250321fc949a",
+          "uzu_revision": "087e511bb7f2db6c992c421bdef5ded2a20d4d0d"
+        }
+      ],
+      "label": "D3FlashMUzu"
+    }
+  ],
+  "mode": "relevance",
+  "packs": {
+    "passage-relevance-v2": "f95b3a604af5c1762ac5a59e096f35de6c88ff7a601e67c5483cf87516f154a0"
+  },
+  "qualification": "exploratory; agent-authored references pending human review",
+  "schema_version": "deposium.review-packs-public/v1"
+}

@@ -46,6 +46,11 @@ GGUF_PIN = "efe3626b119ff81033e309c3ba07a770bef2c546"
 DEPLOYMENT_REPORT = "DEPLOYMENT_VARIANTS_RESULTS_20261101.md"
 GGUF_VARIANTS = (("D3miniQ4Metal", "D3 mini · Q4 Metal", EVIDENCE + "deployment-variants-20261101/d3-mini-q4.json", "profiles/d3-mini-q4-assets.json"),
                  ("D3FlashQ4Metal", "D3 flash · Q4 direct Metal", EVIDENCE + "deployment-variants-20261101/d3-flash-q4.json", "profiles/d3-flash-q4-assets.json"))
+# Compact D3 Flash (turintech IQ4_XS, 4.9 GB) on the same Metal runtime, 3 December 2026.
+IQ4_PROTOCOL = "docs/D3_FLASH_IQ4XS_PROTOCOL_20261203.md"
+IQ4_REPORT = "D3_FLASH_IQ4XS_RESULTS_20261203.md"
+GGUF_IQ4 = (("D3FlashIQ4XSMetal", "D3 flash · IQ4_XS Metal", EVIDENCE + "d3-flash-iq4xs-20261203/d3-flash-iq4xs.json",
+             "profiles/d3-flash-iq4xs-artemis-assets.json"),)
 # Since 2 December 2026 the Uzu row is Uzu 0.7.7 with the migrated pack (same answers as 0.6.15 on
 # 1,333/1,336 cases, ~48 ms slower per call); the llama.cpp variants keep their 1 November archives.
 UZU = ("D3FlashMUzu", "D3 flash · 4-bit Uzu", EVIDENCE + "deployment-variants-20261202/uzu-d3-flash-m.json",
@@ -64,7 +69,7 @@ GLICLASS = (("GLiClass2BMps", "GLiClass v4 2B · BF16 MPS", "profiles/gliclass-v
             ("GLiClass9BMps", "GLiClass v4 9B · BF16 MPS · all packs", "profiles/gliclass-v4-9b-assets.json",
              "profiles/gliclass-v4-9b-mps.json", EVIDENCE + "gliclass-v4-20261111/9b-"))
 NEW_CONTEXT_IDS = ({"ClefFlashQ8", "D3FlashQ8Upstream", UZU[0]} | {obs for obs, *_ in GGUF_METAL}
-                   | {obs for obs, *_ in GGUF_VARIANTS} | {obs for obs, *_ in GLICLASS})
+                   | {obs for obs, *_ in GGUF_VARIANTS} | {obs for obs, *_ in GGUF_IQ4} | {obs for obs, *_ in GLICLASS})
 STATUSES = {"ok", "missing", "unsupported", "error", "timeout", "abstain"}
 DATASETS = {
     "context": "767e239c4d40573e0ffa0744bce0f6c6dfc5570604c1f02a6fae6138ea7d5616",
@@ -256,8 +261,9 @@ class Campaigns:
         data = self.inputs.load(path)
         asset, model, runtime = self.inputs.load(asset_path), data["model"], data["runtime"]
         self.require(data["schema_version"] == "deposium.gguf-gpu-campaign-public/v1" and data["label"] == observation
-                     and data["protocol"] == GGUF_METAL_PROTOCOL, f"campaign: GGUF export mismatch: {observation}")
-        self.inputs.read(GGUF_METAL_PROTOCOL)
+                     and data["protocol"] == (IQ4_PROTOCOL if observation == GGUF_IQ4[0][0] else GGUF_METAL_PROTOCOL),
+                     f"campaign: GGUF export mismatch: {observation}")
+        self.inputs.read(data["protocol"])
         self.require(model["repo_id"] == asset["repo_id"] and model["revision"] == asset["revision"]
                      and model["sha256"] == asset["files"][0]["sha256"] and model["assets_manifest"] == asset_path,
                      f"campaign: GGUF model/asset identity mismatch: {observation}")
@@ -399,7 +405,8 @@ class Campaigns:
         gguf_rows += [self.phase(data, pack, pack, observation, model, source, UZU_REPORT, total, families)
                       for pack, total, families in (("capability", 192, 48), ("physics", 48, 24))]
         for observation, model, source, asset_path, report in ([(*g, GGUF_METAL_REPORT) for g in GGUF_METAL]
-                                                               + [(*g, DEPLOYMENT_REPORT) for g in GGUF_VARIANTS]):
+                                                               + [(*g, DEPLOYMENT_REPORT) for g in GGUF_VARIANTS]
+                                                               + [(*g, IQ4_REPORT) for g in GGUF_IQ4]):
             data, identity = self.gguf(source, asset_path, observation)
             self.inputs.read("docs/" + report)
             context = self.phase(data, "context", "context", observation, model, source, report, 132, 66)

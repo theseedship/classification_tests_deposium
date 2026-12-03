@@ -20,15 +20,15 @@ One observation: one checkpoint, one runtime, one pass per case. Scores are **co
 
 | Family | Task | Correct / all | Held-out test | Rank all | Rank test | Execution | Report |
 |---|---|---:|---:|---:|---:|---|---|
-| RAG decision | [Context choices](../../RESULTS.md#model-quality) | 119/132 | 60/66 | 8 | 12 | all `ok` | [D3_SMALL_GGUF_GPU_PROTOCOL_20261101](../../D3_SMALL_GGUF_GPU_PROTOCOL_20261101.md) |
+| RAG decision | [Context choices](../../RESULTS.md#model-quality) | 119/132 | 60/66 | 9 | 12 | all `ok` | [D3_SMALL_GGUF_GPU_PROTOCOL_20261101](../../D3_SMALL_GGUF_GPU_PROTOCOL_20261101.md) |
 | RAG decision | [First-tool proposals](../../RESULTS.md#model-quality) | not run | — | — | — | — | — |
 | Tool workflow | [Capability and workflow choices](../../RESULTS.md#capability-choices) | 192/192 | 96/96 | 1 | 1 | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
-| Reasoning with a supplied law | [Physics choices](../../RESULTS.md#physics-choices) | 39/48 | 32/36 | 3 | 1 | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
+| Reasoning with a supplied law | [Physics choices](../../RESULTS.md#physics-choices) | 39/48 | 32/36 | 4 | 1 | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
 | Tool workflow, executed | [Executed tool episodes (closed choice)](../../RESULTS.md#executed-tool-episodes-closed-choice) | not run | — | — | — | — | — |
 | Tool routing | [Facade routing (model vs router)](../../RESULTS.md#facade-routing-model-vs-router) | 79/80 | 47/48 | 1 | 1 | all `ok` | [report](../../FACADE_ROUTING_TIERS_RESULTS_20261101.md) |
 | Retrieved evidence | [Passage relevance](../../RESULTS.md#passage-relevance) | 266/512 | no split ranking | 2 | — | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
 | Retrieved evidence | [Claim support](../../RESULTS.md#claim-support) | 517/768 | no split ranking | 3 | — | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
-| Retrieved evidence | [Answerability](../../RESULTS.md#answerability) | 102/128 | no split ranking | 5 | — | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
+| Retrieved evidence | [Answerability](../../RESULTS.md#answerability) | 102/128 | no split ranking | 6 | — | all `ok` | [report](../../D3_SMALL_GGUF_METAL_RESULTS_20261101.md) |
 | Retrieved evidence | [Passage relevance, four rotations](../../RESULTS.md#passage-relevance) | not run | — | — | — | — | — |
 | Retrieved evidence | [Passage ranking](../../leaderboard/other-benchmarks.md#passage-ranking-and-evidence) | not run | — | — | — | — | — |
 | Tool policy, generated | [Tool discovery (generated JSON)](../../RESULTS.md#generated-json-tool-policy-observations) | not run | — | — | — | — | — |
